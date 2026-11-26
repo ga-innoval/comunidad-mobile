@@ -8,10 +8,14 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "test": "jest --watchAll"
+    "test": "jest --watchAll",
+    "test:ci": "jest --ci"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "setupFiles": [
+      "./jest.setup.js"
+    ]
   },
   "dependencies": {
     "@expo/react-native-action-sheet": "^3.13.0",
@@ -39,6 +43,7 @@
     "expo-linking": "~7.1.7",
     "expo-notifications": "~0.31.4",
     "expo-screen-capture": "~7.1.5",
+    "expo-secure-store": "~14.2.3",
     "expo-sharing": "~13.1.5",
     "expo-splash-screen": "~0.30.10",
     "expo-status-bar": "~2.2.3",
@@ -63,12 +68,12 @@
     "react-native-web": "^0.20.0",
     "react-native-webview": "13.13.5",
     "react-native-youtube-iframe": "^2.2.2",
-    "socket.io-client": "^4.6.1",
-    "expo-secure-store": "~14.2.3"
+    "socket.io-client": "^4.6.1"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@react-native-community/eslint-config": "^3.1.0",
+    "@types/jest": "^29.5.14",
     "@types/mime": "^2.0.3",
     "@types/react": "~19.0.10",
     "@typescript-eslint/eslint-plugin": "^5.40.1",
