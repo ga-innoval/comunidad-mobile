@@ -29,7 +29,8 @@ Release al terminar: `1.5.0` / `versionCode 12`.
 - Infra: `test:ci`, `jest.setup.js`, `@types/jest@29`.
 - Lógica extraída a `logic/` y cubierta: trivia, niveles, cofre, auth/sesión, citas, wallet,
   eventos, ranking, logros, votaciones, clima. También utils, storage e interceptores de token.
-- tsc: 28 errores · jest: 115 tests ok.
+- tsc: 26 errores (tras corregir BackHandler) · jest: 115 tests ok.
 - Relevante para el upgrade: `expo-notifications` (trigger del recordatorio de citas en
-  `logic/appointments.ts` y `Appointment.Confirm.Screen`), `BackHandler.removeEventListener`
-  en las pantallas de trivia.
+  `logic/appointments.ts` y `Appointment.Confirm.Screen`).
+- Corregido: `Trivia.Quiz` y `Trivia.Result` llamaban `BackHandler.removeEventListener`
+  (eliminado en RN 0.79) y truenaban al desmontarse; ahora usan `subscription.remove()`.
