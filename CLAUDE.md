@@ -20,7 +20,7 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 
 - `npx tsc --noEmit` — línea base actual: 29 errores (ver `docs/upgrade-log.md`). La regla
   es no agregar errores nuevos, no llegar a 0.
-- `npx jest --ci` — tests sin modo watch (`npm test` usa `--watchAll`).
+- `npm run test:ci` — tests sin modo watch (`npm test` usa `--watchAll`).
 - `npx expo-doctor` y `npx expo install --check` — compatibilidad de dependencias.
 - `npx expo start` — el usuario prueba en **Expo Go en modo dev**.
 - **Nunca** correr `eas build`, `eas submit` ni `eas update`. Los builds los hace el usuario. No se usa OTA.
@@ -33,6 +33,9 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
   todas las pantallas), más helpers de AsyncStorage para sesión, encuesta y push token.
 - `navigation/` — Drawer → Stack → BottomTabs. `navigation/login.tsx` para usuarios sin sesión.
 - `screens/` (`Dominio.Accion.Screen.tsx`), `components/` (`Nombre.Tipo.tsx`), `hooks/`, `utils/`.
+- `logic/` — funciones puras de negocio por dominio (`trivia`, `levels`, `chest`, `auth`,
+  `appointments`, `wallet`, `events`, `ranking`, `achievements`, `voting`, `weather`),
+  sin React ni red. Las pantallas las importan. Es la semilla del futuro `domains/`.
 - `constants/Backend.ts` — clientes axios: `backend` (comunidad-api, JWT), `altatecaApi` /
   `altatecaWeb` (nómina), `alsApi` (citas médicas), `weatherApi` / `forecastApi` (Globalmet),
   `socketsApi` (muerto).
@@ -54,12 +57,14 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 
 ## Tests
 
-- Preset `jest-expo`. Coloca los tests junto al código, en `__tests__/`.
+- Preset `jest-expo` + `jest.setup.js` (mocks de AsyncStorage y SecureStore, y `TZ=America/Mexico_City`).
+  Coloca los tests junto al código, en `__tests__/`.
 - Patrón: saca la lógica de la pantalla o hook a una función pura (mapeo de respuestas de la API,
   cálculos, validaciones, reglas de fechas) y pruébala sin renderizar. La UI se prueba a mano.
-- Mockea `axios` (o la instancia de `constants/Backend.ts`), `@react-native-async-storage/async-storage`
-  (trae su propio mock en `jest/async-storage-mock`) y `expo-secure-store`. Nunca hagas llamadas reales.
-- El snapshot `components/__tests__/__snapshots__/StyledText-test.js.snap` está huérfano (su test ya no existe).
+- Para la red, reemplaza `backend.defaults.adapter` (ver `utils/__tests__/backend.test.ts`); nunca hagas llamadas reales.
+- Son tests de **caracterización**: fijan el comportamiento actual. Un bug conocido se
+  prueba tal como está, en un test con prefijo `GOTCHA:`. Al corregir el bug, ese test se actualiza
+  a propósito en el mismo commit.
 
 ## Gotchas conocidos (no corregir durante el upgrade salvo que lo bloqueen)
 
@@ -75,6 +80,21 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 - `signOut` no borra `refreshToken` de SecureStore.
 - `LogBox.ignoreAllLogs()` en `App.tsx` oculta todos los warnings, incluidos los de deprecación.
   Durante el upgrade revisa la terminal de Metro, no la app.
+- `Tab.Wallet.Screen` y `Wallet.CreatePin` mandan `id_campo=${appContext.user.locationId}`, pero la
+  sesión solo tiene `location_id`, así que siempre se manda `undefined`.
+- `Wallet.CreatePin` / `Wallet.ModifyPin` siguen llamando `api/token/` con `id_empleado` y
+  `users/cambiar_nip/`; no está verificado que existan en la nueva comunidad-api.
+- `signIn` en `App.tsx` lee `error.response.status`. Un error de red (sin `response`) lanza un
+  TypeError, y cualquier error que no sea 401 se ignora y deja el login cargando.
+- `BackHandler.removeEventListener` ya no existe en RN 0.79. `Trivia.Quiz` y `Trivia.Result`
+  lo llaman en el cleanup, así que truenan al desmontarse.
+- Cofre: el premio de monedas se muestra como XP (compara con `'points'`). El cliente calcula
+  el saldo nuevo y lo manda por PATCH.
+- Eventos: el último día (`end_date === hoy`) no se muestra ni el botón de inscripción ni
+  "El evento ya terminó".
+- Citas: el recordatorio usa la fecha en UTC (`toISOString`) y un trigger `{ seconds }` sin `type`.
+  Al cancelar se llama `cancelAllScheduledNotificationsAsync`, que borra todos los recordatorios.
+  `Appointment.Create` truena si el campo del usuario no está en la lista de clínicas.
 - `useBlockContent` siempre devuelve `false` (la llamada a `horas_bloqueo` está desactivada).
 - `getStoredAppTheme` devuelve `'light'` por defecto, así que nunca se usa el esquema del sistema.
 - La versión vive en tres lugares: `app.json` (`version`, `ios.buildNumber`, `android.versionCode`)
