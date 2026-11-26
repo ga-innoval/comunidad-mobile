@@ -24,6 +24,7 @@ import { errorColor } from '../constants/Colors';
 import { AlertModal } from '../components/Alert.Modal';
 import { ThemeContext } from '../Theme.Provider';
 import { Event } from '../types';
+import { formatEventDate, getEventStatus } from '../logic/events';
 
 type Post = {
   id: number;
@@ -81,8 +82,8 @@ export function EventDetailsScreen({ navigation, route }: any) {
         style={{ marginHorizontal: theme.marginX, marginBottom: theme.marginY }}
       >
         <Text>{event.body}</Text>
-        <Text>El {moment(event.start_date).locale('es-mx').format('LL')}</Text>
-        {event.end_date > moment().format('YYYY-MM-DD') && (
+        <Text>El {formatEventDate(event.start_date)}</Text>
+        {getEventStatus(event.end_date) === 'active' && (
           <View>
             {event.is_user_signed_up && (
               <Text style={{ color: primaryColor }}>
@@ -124,7 +125,7 @@ export function EventDetailsScreen({ navigation, route }: any) {
           </View>
         )}
 
-        {event.end_date < moment().format('YYYY-MM-DD') && (
+        {getEventStatus(event.end_date) === 'finished' && (
           <Text style={{ color: primaryColor, marginVertical: theme.marginY }}>
             El evento ya terminó
           </Text>

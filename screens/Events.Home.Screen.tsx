@@ -27,6 +27,7 @@ import { UnavailableContent } from '../components/Unavailable.Content';
 import { BlockedContent } from '../components/Blocked.Content';
 import { useBlockContent } from '../hooks/useBlockContent';
 import { Event } from '../types';
+import { formatEventRange } from '../logic/events';
 
 export function EventsHomeScreen({ navigation }: any) {
   const appContext = useAppContext();
@@ -91,13 +92,7 @@ export function EventsHomeScreen({ navigation }: any) {
               </Text>
               <Text style={{ marginBottom: theme.marginY / 2 }}>
                 <MaterialCommunityIcons name="calendar-star" size={16} />
-                {event.start_date !== event.end_date
-                  ? ` Del ${moment(event.start_date)
-                      .locale('es-mx')
-                      .format('LL')} al ${moment(event.end_date)
-                      .locale('es-mx')
-                      .format('LL')}`
-                  : ` ${moment(event.start_date).locale('es-mx').format('LL')}`}
+                {formatEventRange(event.start_date, event.end_date)}
               </Text>
               <Text style={{ marginBottom: theme.marginY }}>
                 <MaterialCommunityIcons

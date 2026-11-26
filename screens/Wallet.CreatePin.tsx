@@ -13,6 +13,7 @@ import { altatecaWeb, backend } from '../constants/Backend';
 import { useAppContext } from '../App.Provider';
 import { AlertModal } from '../components/Alert.Modal';
 import { AlertMessage } from '../components/Alert.Message';
+import { joinPin, validatePinForm } from '../logic/wallet';
 
 export function WalletCreatePin({ navigation, route }: any) {
   const appContext = useAppContext();
@@ -48,17 +49,9 @@ export function WalletCreatePin({ navigation, route }: any) {
   };
 
   const handleSubmit = async () => {
-    if (
-      pin.pin1 === '' ||
-      pin.pin2 === '' ||
-      pin.pin3 === '' ||
-      pin.pin4 === ''
-    ) {
-      setError('Ingresa los 4 digitos del NIP');
-      return;
-    }
-    if (!password) {
-      setError('Ingresa tu contraseña');
+    const validationError = validatePinForm(pin, password);
+    if (validationError) {
+      setError(validationError);
       return;
     }
     setIsButtonLoading(true);
@@ -72,9 +65,9 @@ export function WalletCreatePin({ navigation, route }: any) {
         await altatecaWeb.get(
           `clickbalance_api/GestionCredito?codigo_empleado=${
             appContext.user.id
-          }&id_campo=${appContext.user.locationId}&nip=${
-            pin.pin1 + pin.pin2 + pin.pin3 + pin.pin4
-          }&movimiento=ACTIVAR_CREDITO`
+          }&id_campo=${appContext.user.locationId}&nip=${joinPin(
+            pin
+          )}&movimiento=ACTIVAR_CREDITO`
         );
         setModal({
           title: 'Felicidades!',

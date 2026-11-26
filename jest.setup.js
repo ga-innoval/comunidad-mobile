@@ -1,4 +1,7 @@
 /* global jest */
+// Zona horaria fija (la de los usuarios) para que los tests de fechas sean deterministas.
+process.env.TZ = 'America/Mexico_City';
+
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );

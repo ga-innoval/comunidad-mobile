@@ -20,13 +20,18 @@ import { theme } from '../constants/Theme';
 import { UnavailableContent } from '../components/Unavailable.Content';
 import { XpPoints } from '../components/Xp.Points';
 import { User } from '../types';
+import {
+  getFirstName,
+  getRankingWithPoints,
+  getTopRanking,
+} from '../logic/ranking';
 
 export const RankingHome = () => {
   const [ranking, setRanking] = useState<User[]>([]);
   const [selectedItem, setSelectedItem] = useState<string>('mine');
   const [loading, setLoading] = useState<boolean>(true);
 
-  const rankingWithPoints = ranking.filter((item) => item.xp > 0);
+  const rankingWithPoints = getRankingWithPoints(ranking);
 
   const appContext = useAppContext();
 
@@ -112,7 +117,9 @@ export const RankingHome = () => {
                   resizeMode="contain"
                 />
               </Container>
-              <Text style={styles.bold}>{top2?.first_name.split(' ')[0]}</Text>
+              <Text style={styles.bold}>
+                {top2 && getFirstName(top2.first_name)}
+              </Text>
             </View>
             <View style={styles.topContainer}>
               <Container style={styles.imgCenter}>
@@ -126,7 +133,9 @@ export const RankingHome = () => {
                   resizeMode="contain"
                 />
               </Container>
-              <Text style={styles.bold}>{top1?.first_name.split(' ')[0]}</Text>
+              <Text style={styles.bold}>
+                {top1 && getFirstName(top1.first_name)}
+              </Text>
             </View>
             <View style={styles.topContainer}>
               <Container style={styles.iconBorder}>
@@ -140,7 +149,9 @@ export const RankingHome = () => {
                   resizeMode="contain"
                 />
               </Container>
-              <Text style={styles.bold}>{top3?.first_name.split(' ')[0]}</Text>
+              <Text style={styles.bold}>
+                {top3 && getFirstName(top3.first_name)}
+              </Text>
             </View>
           </View>
           {/* medals end */}
@@ -150,7 +161,7 @@ export const RankingHome = () => {
             <Text style={styles.bold}>Puntos</Text>
           </View>
 
-          {rankingWithPoints.slice(0, 10).map((user: User, index) => (
+          {getTopRanking(rankingWithPoints).map((user: User, index) => (
             <Container style={styles.userCard} key={user.id}>
               <Text style={styles.bold}>{index + 1}</Text>
               <Image source={{ uri: user.icon }} style={styles.profileIcon} />

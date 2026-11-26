@@ -24,6 +24,11 @@ import { UnavailableContent } from './Unavailable.Content';
 
 import moment from 'moment';
 import 'moment/locale/es';
+import {
+  findWeatherLocation,
+  getForecastIconIndex,
+  isNightHour,
+} from '../logic/weather';
 
 type WeatherType = {
   temperatura_c: number;
@@ -89,8 +94,9 @@ export const WeatherCard = () => {
   const [icons, setIcons] = useState<string>('dayIcons');
   const [date, setDate] = useState<string>('0000-00-00T00:00:00Z');
 
-  const location = locationIds.find(
-    (item: any) => item.name.toUpperCase() === appContext.user.locationName
+  const location = findWeatherLocation(
+    locationIds,
+    appContext.user.locationName
   );
 
   const fetchWeather = async () => {
@@ -113,7 +119,7 @@ export const WeatherCard = () => {
 
   const fetchForecast = async () => {
     const today = new Date();
-    if (today.getHours() >= 19) {
+    if (isNightHour(today.getHours())) {
       setIcons('nightIcons');
     }
     await forecastApi
@@ -148,19 +154,7 @@ export const WeatherCard = () => {
       iconSet = nightIcons;
     }
 
-    if (cloudiness >= 50 && cloudiness < 100) {
-      if (precipitation > 0) {
-        return iconSet[2];
-      }
-      return iconSet[1];
-    } else if (cloudiness === 100) {
-      if (precipitation > 0) {
-        return iconSet[4];
-      }
-      return iconSet[3];
-    } else {
-      return iconSet[0];
-    }
+    return iconSet[getForecastIconIndex(cloudiness, precipitation)];
   };
 
   if (!weather || !weather?.temperatura_c) {
