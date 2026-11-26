@@ -153,9 +153,12 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
   };
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBack);
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBack
+    );
     return () => {
-      BackHandler.removeEventListener('hardwareBackPress', handleBack);
+      subscription.remove();
     };
   }, []);
 

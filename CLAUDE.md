@@ -86,8 +86,6 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
   `users/cambiar_nip/`; no está verificado que existan en la nueva comunidad-api.
 - `signIn` en `App.tsx` lee `error.response.status`. Un error de red (sin `response`) lanza un
   TypeError, y cualquier error que no sea 401 se ignora y deja el login cargando.
-- `BackHandler.removeEventListener` ya no existe en RN 0.79. `Trivia.Quiz` y `Trivia.Result`
-  lo llaman en el cleanup, así que truenan al desmontarse.
 - Cofre: el premio de monedas se muestra como XP (compara con `'points'`). El cliente calcula
   el saldo nuevo y lo manda por PATCH.
 - Eventos: el último día (`end_date === hoy`) no se muestra ni el botón de inscripción ni
