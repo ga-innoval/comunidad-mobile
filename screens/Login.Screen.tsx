@@ -24,6 +24,7 @@ import { useKeyboard } from "../hooks/useKeyboard";
 import { useIsTesting } from "../hooks/useIsTesting";
 import { appInfo } from "../app.info";
 import { getIsPrivacyTermsSigned } from "../utils/storage";
+import { validateLoginForm } from "../logic/auth";
 
 const layout = Layout.default;
 const isSmallDevice = layout.isSmallDevice;
@@ -48,17 +49,14 @@ export const LoginScreen = ({ navigation }: { navigation: any }) => {
   const [isChecked, setIsChecked] = useState(false);
 
   const logIn = async () => {
-    if (!user) {
-      setError("Ingrese un usuario");
-      return;
-    }
-    if (!password) {
-      setError("Ingrese una contraseña");
-      return;
-    }
-
-    if (!isPrivacyTermsSigned && !isChecked) {
-      setError("Necesitas aceptar términos y condiciones");
+    const validationError = validateLoginForm({
+      user,
+      password,
+      isPrivacyTermsSigned,
+      isChecked,
+    });
+    if (validationError) {
+      setError(validationError);
       return;
     }
 

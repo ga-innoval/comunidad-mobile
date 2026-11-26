@@ -21,6 +21,7 @@ import { useKeyboard } from '../hooks/useKeyboard';
 import { backend } from '../constants/Backend';
 import { AuthContext, useAppContext } from '../App.Provider';
 import { ThemeContext } from '../Theme.Provider';
+import { validatePasswordChange } from '../logic/auth';
 
 const layout = Layout.default;
 const isSmallDevice = layout.isSmallDevice;
@@ -52,35 +53,18 @@ export const ChangePasswordScreen = ({ navigation, route }: any) => {
   const handleSubmit = async () => {
     setIsLoading(true);
 
-    if (!password.new) {
-      setError('Ingresa tu nueva contraseña');
+    const validationError = validatePasswordChange(
+      password,
+      route?.params?.source,
+      defaultPass
+    );
+    if (validationError) {
+      setError(validationError);
       setIsLoading(false);
       return;
-    }
-
-    if (password.new === defaultPass) {
-      setError('La contraseña no puede ser igual a la inicial');
-      setIsLoading(false);
-      return;
-    }
-
-    if (password.new.length < 8) {
-      setError('La contraseña debe tener al menos 8 caracteres');
-      setIsLoading(false);
-      return;
-    }
-
-    if (password.new !== password.confirm) {
-      setIsLoading(false);
-      return setError('Las contraseñas no coinciden');
     }
 
     if (route?.params?.source === 'profile') {
-      if (!password.previous) {
-        setError('Ingresa tu contraseña actual');
-        setIsLoading(false);
-        return;
-      }
       try {
         await signIn(appContext.user.username, password.previous);
       } catch (error) {

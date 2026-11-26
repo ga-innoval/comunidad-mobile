@@ -35,6 +35,15 @@ import {
   setRefreshTokenInterceptor,
 } from './utils/backend';
 import { User, UserSession } from './types';
+import {
+  MENU_SURVEY_HOUR,
+  applyLocationUpdate,
+  getCampoToSync,
+  initialLoginState,
+  loginReducer,
+  mapTokenResponseToUser,
+  nextMenuSurveyFlag,
+} from './logic/auth';
 LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
 LogBox.ignoreAllLogs(); //Ignore all log notifications
 
@@ -45,34 +54,6 @@ if (Platform.OS === 'android') {
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
-
-  const initialLoginState = {
-    isLoading: true,
-    user: null,
-  };
-
-  const loginReducer = (prevState: any, action: any) => {
-    switch (action.type) {
-      case 'RETRIEVE':
-        return {
-          ...prevState,
-          user: action.user,
-          isLoading: false,
-        };
-      case 'LOGIN':
-        return {
-          ...prevState,
-          isLoading: false,
-          user: action.user,
-        };
-      case 'LOGOUT':
-        return {
-          ...prevState,
-          isLoading: false,
-          user: null,
-        };
-    }
-  };
 
   const [loginState, dispatch] = useReducer(loginReducer, initialLoginState);
 
@@ -120,25 +101,7 @@ export default function App() {
               await signOut();
             });
 
-            user = {
-              id: userData.id,
-              username: userData.username,
-              name: userData.name,
-              lastname: `${userData.last_name} ${
-                userData.second_lastname ?? ''
-              }`,
-              points: userData.coins,
-              xp: userData.xp,
-              passChanged: userData.pass_changed,
-              location: userData.location,
-              location_id: userData.location_id,
-              locationName: userData.location_name,
-              apellido_paterno_empleado: userData.last_name,
-              apellido_materno_empleado: userData.second_lastname,
-              fecha_nacimiento_empleado: userData.fecha_nacimiento_empleado,
-              icon: userData.icon,
-              accessToken: access,
-            };
+            user = mapTokenResponseToUser(userData, access);
             setUserSession(user);
             storeIsPrivacyTermsSigned(true);
 
@@ -196,23 +159,14 @@ export default function App() {
         //`empleados/registro_nomina/?codigo_empleado=${'150060'}` // DEBUG ONLY
       );
 
-      if (res.data.length > 0) {
-        const campoDeNomina = res.data[0].campo;
-        if (campoDeNomina !== user.locationName) {
-          try {
-            const res = await backend.put('api/campo_usuario/', {
-              campo: campoDeNomina,
-            });
-            const { location_name, location_id } = res.data;
-            if (location_name && location_id) {
-              return {
-                ...user,
-                location_id: location_id,
-                locationName: location_name,
-              };
-            }
-          } catch (error) {}
-        }
+      const campoDeNomina = getCampoToSync(res.data, user);
+      if (campoDeNomina !== null) {
+        try {
+          const res = await backend.put('api/campo_usuario/', {
+            campo: campoDeNomina,
+          });
+          return applyLocationUpdate(user, res.data);
+        } catch (error) {}
       }
     } catch (error) {}
     return user;
@@ -240,15 +194,10 @@ export default function App() {
 
   const checkForSurvey = async () => {
     const time = new Date().getHours();
-    if (time < 13) {
-      setMenuSurvey('');
-    } else {
-      const isSurveyDone = await getMenuSurvey();
-      if (isSurveyDone === '') {
-        if (time >= 13) {
-          setMenuSurvey('true');
-        }
-      }
+    const storedFlag = time < MENU_SURVEY_HOUR ? '' : await getMenuSurvey();
+    const nextFlag = nextMenuSurveyFlag(time, storedFlag);
+    if (nextFlag !== null) {
+      setMenuSurvey(nextFlag);
     }
   };
 
