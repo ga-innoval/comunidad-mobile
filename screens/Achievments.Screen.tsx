@@ -16,6 +16,10 @@ import { backend } from '../constants/Backend';
 import { useAppContext } from '../App.Provider';
 import { AlertModal } from '../components/Alert.Modal';
 import { UserAchievment } from '../types';
+import {
+  getAchievementProgressWidth,
+  getAchievementStatus,
+} from '../logic/achievements';
 
 export function AchievmentsScreen() {
   const [achievments, setAchievments] = React.useState<UserAchievment[]>([]);
@@ -100,7 +104,7 @@ export function AchievmentsScreen() {
                 size={24}
                 color={primaryColor}
               />
-            ) : item.progress >= item.achievement.objective ? (
+            ) : getAchievementStatus(item) === 'claimable' ? (
               <Animated.View
                 style={{
                   transform: [
@@ -141,9 +145,10 @@ export function AchievmentsScreen() {
               style={[
                 styles.progressBar,
                 {
-                  width: `${
-                    (item.progress / item.achievement.objective) * 100
-                  }%`,
+                  width: getAchievementProgressWidth(
+                    item.progress,
+                    item.achievement.objective
+                  ),
                 },
               ]}
             />

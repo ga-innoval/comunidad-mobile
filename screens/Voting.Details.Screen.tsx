@@ -27,6 +27,7 @@ import { Voting, VotingChoice } from '../types';
 import { Loader } from '../components/Loader';
 import { useAppContext } from '../App.Provider';
 import { linkColor } from '../constants/Colors';
+import { getTotalVotes, getVotePercentage } from '../logic/voting';
 
 const windowWidth = Dimensions.get('window').width;
 
@@ -38,9 +39,7 @@ export function VotingDetailsScreen({ route, navigation }: any) {
   const [voting, setVoting] = useState<Voting | null>(null);
   const [imageToDisplay, setImageToDisplay] = useState<string>('');
 
-  const totalVotes = voting
-    ? voting.choices.reduce((acc, cur) => acc + cur.votes, 0)
-    : 0;
+  const totalVotes = getTotalVotes(voting?.choices);
 
   const { primaryColor } = useContext(ThemeContext);
   const appContext = useAppContext();
@@ -124,7 +123,7 @@ export function VotingDetailsScreen({ route, navigation }: any) {
                 style={[
                   styles.porcentageBg,
                   totalVotes !== 0 && {
-                    width: ((option.votes * 100) / totalVotes).toFixed() + '%',
+                    width: getVotePercentage(option.votes, totalVotes),
                   },
                 ]}
               />

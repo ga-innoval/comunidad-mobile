@@ -12,6 +12,7 @@ import { useAppContext } from '../App.Provider';
 import { errorColor } from '../constants/Colors';
 import { theme } from '../constants/Theme';
 import { UnavailableContent } from '../components/Unavailable.Content';
+import { joinPin, splitLastname, validatePinForm } from '../logic/wallet';
 
 export const WalletModifyPin = ({ navigation }: any) => {
   const appContext = useAppContext();
@@ -42,17 +43,9 @@ export const WalletModifyPin = ({ navigation }: any) => {
   };
 
   const handleSubmit = async () => {
-    if (
-      pin.pin1 === '' ||
-      pin.pin2 === '' ||
-      pin.pin3 === '' ||
-      pin.pin4 === ''
-    ) {
-      setError('Ingresa los 4 digitos del NIP');
-      return;
-    }
-    if (!password) {
-      setError('Ingresa tu contraseña');
+    const validationError = validatePinForm(pin, password);
+    if (validationError) {
+      setError(validationError);
       return;
     }
     setIsButtonLoading(true);
@@ -63,14 +56,14 @@ export const WalletModifyPin = ({ navigation }: any) => {
         id_empleado: appContext.user.id,
       })
       .then((res) => {
-        const lastname = appContext.user.lastname.split(' ');
+        const lastname = splitLastname(appContext.user.lastname);
         backend
           .post('users/cambiar_nip/', {
             id_empleado: appContext.user.id,
             nombre: appContext.user.name,
-            apellido_paterno: lastname[0],
-            apellido_materno: lastname[1],
-            pin: pin.pin1 + pin.pin2 + pin.pin3 + pin.pin4,
+            apellido_paterno: lastname.paterno,
+            apellido_materno: lastname.materno,
+            pin: joinPin(pin),
           })
           .then(() => {
             setIsSuccess(true);

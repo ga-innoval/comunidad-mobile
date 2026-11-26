@@ -23,6 +23,7 @@ import { errorColor } from '../constants/Colors';
 import { ThemeContext } from '../Theme.Provider';
 
 import * as Notifications from 'expo-notifications';
+import { getReminderSeconds } from '../logic/appointments';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -52,14 +53,6 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
   const responseListener = React.useRef();
 
   async function schedulePushNotification() {
-    const dateString = date.toISOString().split('T')[0];
-    const timeString = time.text.split(' ')[0];
-
-    const hours =
-      moment
-        .duration(moment(dateString + ' ' + timeString).diff(moment()))
-        .asHours() - 1;
-
     await Notifications.scheduleNotificationAsync({
       content: {
         title: 'Tienes una cita 📅',
@@ -67,7 +60,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
         data: { data: 'goes here' },
       },
       trigger: {
-        seconds: hours * 60 * 60,
+        seconds: getReminderSeconds(date, time.text),
       },
     });
   }
