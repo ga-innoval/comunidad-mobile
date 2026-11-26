@@ -7,9 +7,9 @@ const DAY = 24 * HOUR;
 
 describe('getReturnValues', () => {
   it('descompone milisegundos en [días, horas, minutos, segundos]', () => {
-    expect(getReturnValues(2 * DAY + 3 * HOUR + 4 * MIN + 5 * SEC + 999)).toEqual(
-      [2, 3, 4, 5]
-    );
+    expect(
+      getReturnValues(2 * DAY + 3 * HOUR + 4 * MIN + 5 * SEC + 999)
+    ).toEqual([2, 3, 4, 5]);
   });
 
   it('devuelve ceros con 0 ms', () => {

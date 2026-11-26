@@ -22,6 +22,7 @@ import { theme } from '../constants/Theme';
 import { PrimaryButton } from '../components/Primary.Button';
 
 import { TriviaQuestion, TriviaResult } from '../types';
+import { buildTriviaShareMessage, computeTriviaCoins } from '../logic/trivia';
 
 import { useAppContext } from '../App.Provider';
 import { usePreventScreenCapture } from 'expo-screen-capture';
@@ -68,17 +69,11 @@ export const TriviaResultScreen = ({ route, navigation }: QuizScreenProps) => {
   };
 
   const onShare = async () => {
-    const data = {
-      title: triviaName,
-      results: route.params.results.map((result: TriviaResult) =>
-        result.is_correct ? '✅' : '❌'
-      ),
-    };
-    const message = `Acabo de contestar la trivia\n${
-      data.title
-    }!\n\nMis resultados:\n${data.results.join(
-      ''
-    )}\n\nPuntos ganados: 🍇${coins}\n\nhttps://play.google.com/store/apps/details?id=com.innoval.comalta`;
+    const message = buildTriviaShareMessage(
+      triviaName,
+      route.params.results,
+      coins
+    );
     try {
       await Share.share({
         message: message,
@@ -87,11 +82,7 @@ export const TriviaResultScreen = ({ route, navigation }: QuizScreenProps) => {
   };
 
   useEffect(() => {
-    const totalPoints = Math.round(
-      (results.filter((answer: TriviaResult) => answer.is_correct).length *
-        maxPoints) /
-        quiz.length
-    );
+    const totalPoints = computeTriviaCoins(results, maxPoints, quiz.length);
     setCoins(totalPoints);
     submitResults(totalPoints);
   }, []);
