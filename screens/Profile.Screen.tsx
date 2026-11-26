@@ -31,6 +31,7 @@ import { AxiosRequestConfig } from 'axios';
 import { ThemeContext } from '../Theme.Provider';
 import { User } from '../types';
 import { Loader } from '../components/Loader';
+import { getLevelInfo, getLevelProgressWidth } from '../logic/levels';
 
 interface FormDataValue {
   uri: string;
@@ -75,9 +76,7 @@ export function ProfileScreen({ navigation }: any) {
   const appContext = useAppContext();
   const { primaryColor } = useContext(ThemeContext);
 
-  const level = user ? Math.floor(user.xp / 100) : 0;
-  const nextLevel = level + 1;
-  const xpForNextLevel = nextLevel * 100;
+  const { level, nextLevel, xpForNextLevel } = getLevelInfo(user?.xp);
 
   const { signOut } = useContext<any>(AuthContext);
 
@@ -235,7 +234,7 @@ export function ProfileScreen({ navigation }: any) {
           style={[
             styles.progress,
             {
-              width: 100 - (xpForNextLevel - user.xp) + '%',
+              width: getLevelProgressWidth(user.xp),
               borderTopLeftRadius: 50,
               borderBottomLeftRadius: 50,
               borderTopRightRadius:

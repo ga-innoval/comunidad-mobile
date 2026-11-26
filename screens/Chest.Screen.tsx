@@ -21,79 +21,16 @@ import { primaryColor } from '../constants/Colors';
 import { XpPoints } from '../components/Xp.Points';
 import { BlockedContent } from '../components/Blocked.Content';
 import { useBlockContent } from '../hooks/useBlockContent';
+import {
+  CHEST_COOLDOWN_HOURS,
+  CHEST_PREVIEW_PRIZES,
+  CHEST_PRIZES,
+  ChestPrize,
+  buildPrizePatch,
+  pickPrizeIndex,
+} from '../logic/chest';
 
-const awards = [
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 0,
-    value: 5,
-    type: 'xp',
-  },
-  {
-    id: 1,
-    value: 15,
-    type: 'xp',
-  },
-  {
-    id: 1,
-    value: 15,
-    type: 'xp',
-  },
-  {
-    id: 1,
-    value: 15,
-    type: 'xp',
-  },
-  {
-    id: 2,
-    value: 10,
-    type: 'coins',
-  },
-];
+const awards = CHEST_PRIZES;
 
 export const ChestScreen = ({ navigation }: any) => {
   const appContext = useAppContext();
@@ -118,7 +55,7 @@ export const ChestScreen = ({ navigation }: any) => {
   const openChest = async () => {
     try {
       await backend.post('api/cofre/', {});
-      const finalPrize = Math.floor(Math.random() * awards.length);
+      const finalPrize = pickPrizeIndex(Math.random());
 
       addPrize(awards[finalPrize].value, awards[finalPrize].type, finalPrize);
     } catch (error) {}
@@ -163,12 +100,10 @@ export const ChestScreen = ({ navigation }: any) => {
   };
 
   const addPrize = async (points: number, type: string, finalPrize: number) => {
-    const data: any = {};
-    if (type === 'coins') {
-      data.coins = user.coins + points;
-    } else {
-      data.xp = user.xp + points;
-    }
+    const data = buildPrizePatch(user, {
+      value: points,
+      type: type as ChestPrize['type'],
+    });
     try {
       await backend.patch(`api/usuarios/${appContext.user.id}/`, data);
       if (isMounted) {
@@ -194,7 +129,9 @@ export const ChestScreen = ({ navigation }: any) => {
       await backend.get('api/cofre/');
     } catch (error: any) {
       if (error?.response?.data) {
-        setTimeout(moment(error.response.data).add(24, 'hours'));
+        setTimeout(
+          moment(error.response.data).add(CHEST_COOLDOWN_HOURS, 'hours')
+        );
       }
     }
     setIsFetching(false);
@@ -226,7 +163,7 @@ export const ChestScreen = ({ navigation }: any) => {
       <View style={{ alignItems: 'center', marginVertical: theme.marginY * 2 }}>
         <TitleText>Posibles recompensas: </TitleText>
         <View style={styles.row}>
-          {[awards[0], awards[10], awards[13]].map((prize, index) => (
+          {CHEST_PREVIEW_PRIZES.map((prize, index) => (
             <TextHolder style={[styles.prize]} key={index}>
               {prize.type === 'coins' ? (
                 <UvaCoins points={prize.value} />
@@ -266,7 +203,9 @@ export const ChestScreen = ({ navigation }: any) => {
           <View>
             <View style={[styles.center, styles.row]}>
               <TitleText>¡ Has ganado</TitleText>
-              {awards[winnerPrize].type === 'points' ? (
+              {/* GOTCHA: el tipo nunca es 'points' ('xp' | 'coins'), así que
+                  los premios de monedas se muestran como XP. */}
+              {(awards[winnerPrize].type as string) === 'points' ? (
                 <UvaCoins points={awards[winnerPrize].value} />
               ) : (
                 <XpPoints points={awards[winnerPrize].value} />

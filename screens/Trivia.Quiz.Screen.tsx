@@ -21,6 +21,7 @@ import { ThemeContext } from '../Theme.Provider';
 import { useBlockContent } from '../hooks/useBlockContent';
 import { BlockedContent } from '../components/Blocked.Content';
 import { shuffleArray } from '../utils/arrays';
+import { buildTriviaResult, getTriviaTimeLimit } from '../logic/trivia';
 
 interface QuizScreenProps {
   route: {
@@ -68,11 +69,7 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
   const handleCommitAnswer = (answer: string) => {
     let currentResults = [
       ...results,
-      {
-        text: answer,
-        question: currentQuestion,
-        is_correct: answer === currentQuestion.correct_answer,
-      },
+      buildTriviaResult(currentQuestion, answer),
     ];
     if (answer === currentQuestion.correct_answer) {
       playSound('correct');
@@ -95,11 +92,7 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
       setResults((current) => {
         const newResult = [
           ...current,
-          {
-            text: answer,
-            question: currentQuestion,
-            is_correct: answer === currentQuestion.correct_answer,
-          },
+          buildTriviaResult(currentQuestion, answer),
         ];
         return newResult;
       });
@@ -183,7 +176,7 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
               Pregunta {currentQuestionIndex + 1}/{quiz.length}
             </Text>
             <ClockTimer
-              seconds={quiz.length * 8}
+              seconds={getTriviaTimeLimit(quiz.length)}
               isRunning={true}
               handleTimeOver={handleTimeOver}
             />

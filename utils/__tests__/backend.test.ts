@@ -77,7 +77,9 @@ describe('setRefreshTokenInterceptor', () => {
     const res = await m.backend.get('api/trivias/');
 
     expect(res.data).toBe('ok');
-    const refreshCall = m.calls.find((c: any) => c.url === 'api/token/refresh/');
+    const refreshCall = m.calls.find(
+      (c: any) => c.url === 'api/token/refresh/'
+    );
     expect(JSON.parse(refreshCall.data)).toEqual({ refresh: 'r1' });
     expect(m.calls[m.calls.length - 1].headers.Authorization).toBe(
       'Bearer nuevo'
