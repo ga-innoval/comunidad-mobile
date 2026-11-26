@@ -7,9 +7,9 @@ Release al terminar: `1.5.0` / `versionCode 12`.
 ## Línea base: SDK 53 (2026-11-26)
 - Expo 53.0.19 · RN 0.79.5 · React 19.0.0
 - Versión publicada: `app.json` 1.4.6 / `versionCode` 11 (`app.info.ts` dice 1.4.5)
-- tsc: **29 errores**, principalmente en `screens/Appointment.Confirm.Screen.tsx` (8),
+- tsc: **29 errores** (28 tras la Fase 0), principalmente en `screens/Appointment.Confirm.Screen.tsx` (8),
   `components/Pin.Input.tsx` (4), `navigation/index.tsx` y `types.ts` (2 c/u).
-- jest: sin tests (solo un snapshot huérfano).
+- jest: sin tests (solo un snapshot huérfano). Tras la Fase 0: 115 tests, 19 suites.
 - expo-doctor: 3 de 18 checks fallan:
   - 8 paquetes por detrás del parche esperado del SDK 53 (expo, expo-constants,
     expo-notifications, expo-screen-capture, expo-updates, react-native, expo-secure-store, jest-expo)
@@ -24,3 +24,12 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   - `react-native-signature-canvas` → `Wallet.Signature.Screen`
   - `react-native-youtube-iframe`, `socket.io-client` → `Podcast.Home.Screen` (muerto, se conserva)
   - `@react-native-community/masked-view` → sin imports directos
+
+## Fase 0: tests de caracterización (2026-11-26)
+- Infra: `test:ci`, `jest.setup.js`, `@types/jest@29`.
+- Lógica extraída a `logic/` y cubierta: trivia, niveles, cofre, auth/sesión, citas, wallet,
+  eventos, ranking, logros, votaciones, clima. También utils, storage e interceptores de token.
+- tsc: 28 errores · jest: 115 tests ok.
+- Relevante para el upgrade: `expo-notifications` (trigger del recordatorio de citas en
+  `logic/appointments.ts` y `Appointment.Confirm.Screen`), `BackHandler.removeEventListener`
+  en las pantallas de trivia.
