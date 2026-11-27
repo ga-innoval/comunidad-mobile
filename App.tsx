@@ -15,7 +15,7 @@ import {
 } from './App.Provider';
 import Navigation from './navigation';
 
-import * as Notifications from 'expo-notifications';
+import { loadNotifications } from './utils/notifications';
 import * as Device from 'expo-device';
 
 import useCachedResources from './hooks/useCachedResources';
@@ -203,6 +203,10 @@ export default function App() {
   };
 
   async function registerForPushNotificationsAsync() {
+    const Notifications = loadNotifications();
+    if (!Notifications) {
+      return;
+    }
     let token;
     const { status: existingStatus } =
       await Notifications.getPermissionsAsync();
