@@ -130,7 +130,7 @@ export function WalletCreatePin({ navigation, route }: any) {
       <AlertModal
         onPress={() => {
           setShowAlert(false);
-          navigation.navigate('WalletHome');
+          navigation.popTo('WalletHome');
         }}
         visible={showAlert}
         text={modal.text}

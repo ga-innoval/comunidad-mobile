@@ -10,7 +10,7 @@ export function RegisterScreen({ navigation }: any) {
 
   return (
     <Onboarding
-      onDone={() => navigation.navigate("LoginScreen")}
+      onDone={() => navigation.popTo("LoginScreen")}
       nextLabel="Siguiente"
       showSkip={false}
       pages={[

@@ -89,7 +89,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
         .finally(() => {
           setIsLoading(false);
           setTimeout(() => {
-            navigation.navigate('AppointmentMenu');
+            navigation.popTo('AppointmentMenu');
           }, 2000);
         });
     } else {
@@ -109,7 +109,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
         .finally(() => {
           setIsLoading(false);
           setTimeout(() => {
-            navigation.navigate('AppointmentMenu');
+            navigation.popTo('AppointmentMenu');
           }, 2000);
         });
     }
