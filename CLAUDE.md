@@ -18,7 +18,7 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 
 ## Comandos
 
-- `npx tsc --noEmit` — línea base actual: 29 errores (ver `docs/upgrade-log.md`). La regla
+- `npx tsc --noEmit` — línea base actual: 22 errores (ver `docs/upgrade-log.md`). La regla
   es no agregar errores nuevos, no llegar a 0.
 - `npm run test:ci` — tests sin modo watch (`npm test` usa `--watchAll`).
 - `npx expo-doctor` y `npx expo install --check` — compatibilidad de dependencias.

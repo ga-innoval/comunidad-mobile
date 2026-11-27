@@ -40,9 +40,9 @@ export type ThemeProps = {
   darkColor?: string;
 };
 
-export type TextProps = ThemeProps & DefaultText["props"];
-export type ViewProps = ThemeProps & DefaultView["props"];
-export type ScrollViewProps = ThemeProps & DefaultScrollView["props"];
+export type TextProps = ThemeProps & React.ComponentProps<typeof DefaultText>;
+export type ViewProps = ThemeProps & React.ComponentProps<typeof DefaultView>;
+export type ScrollViewProps = ThemeProps & React.ComponentProps<typeof DefaultScrollView>;
 export type TextInputProps = ThemeProps & DefaultTextInputProps;
 
 export function Text(props: TextProps) {
@@ -108,7 +108,10 @@ export function ScrollView(props: ScrollViewProps) {
   );
 }
 
-export const TextInput = forwardRef((props: TextInputProps, ref) => {
+export const TextInput = forwardRef<
+  React.ComponentRef<typeof DefaultTextInput>,
+  TextInputProps
+>((props, ref) => {
   const { style, lightColor, darkColor, ...otherProps } = props;
   const color = useThemeColor({ light: lightColor, dark: darkColor }, "text");
   const placeHolderColor = useThemeColor(
