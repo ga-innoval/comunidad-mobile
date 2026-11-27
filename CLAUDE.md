@@ -90,7 +90,7 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
   el saldo nuevo y lo manda por PATCH.
 - Eventos: el último día (`end_date === hoy`) no se muestra ni el botón de inscripción ni
   "El evento ya terminó".
-- Citas: el recordatorio usa la fecha en UTC (`toISOString`) y un trigger `{ seconds }` sin `type`.
+- Citas: el recordatorio usa la fecha en UTC (`toISOString`).
   Al cancelar se llama `cancelAllScheduledNotificationsAsync`, que borra todos los recordatorios.
   `Appointment.Create` truena si el campo del usuario no está en la lista de clínicas.
 - `useBlockContent` siempre devuelve `false` (la llamada a `horas_bloqueo` está desactivada).

@@ -34,3 +34,26 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   `logic/appointments.ts` y `Appointment.Confirm.Screen`).
 - Corregido: `Trivia.Quiz` y `Trivia.Result` llamaban `BackHandler.removeEventListener`
   (eliminado en RN 0.79) y truenaban al desmontarse; ahora usan `subscription.remove()`.
+
+## SDK 54 — 2026-11-27
+- Expo 54.0.38 · RN 0.81.5 · React 19.1.0 · TS 5.9 · targetSdk Android 36 (cumple Google Play).
+- Dependencias cambiadas: `expo install --fix` (todos los `expo-*`, RN, React, gesture-handler,
+  screens, safe-area-context, svg, webview, lottie, jest-expo, `@types/react`).
+  - `react-native-reanimated` 3.17 → 4.1, con `react-native-worklets` 0.5.1 nuevo (peer de Reanimated 4).
+  - `babel-preset-expo` como devDependency: tras el upgrade npm lo dejaba anidado en `expo/` y jest no lo encontraba.
+  - `overrides` en `package.json`: `expo-barcode-generator` traía su propio `react-native-svg` 14.1.0
+    (duplicado que ya existía en SDK 53). Ahora usa el de la raíz.
+  - `expo-av` sigue (16.x). Es el último SDK que lo incluye: **migrar a `expo-audio` antes de SDK 55**
+    (`Trivia.Quiz.Screen`, `Dictionary.Home.Screen`).
+- Cambios de código:
+  - `babel.config.js` → se quita `react-native-reanimated/plugin`; `babel-preset-expo` agrega `react-native-worklets/plugin` solo.
+  - `Appointment.Confirm.Screen` → el trigger del recordatorio lleva `type: TIME_INTERVAL`
+    (expo-notifications 0.32 lanza TypeError sin `type`; era un gotcha y bloqueaba el salto).
+    El cleanup usa `subscription.remove()` porque `removeNotificationSubscription` ya no existe.
+- tsc: 25 errores (antes 26) · jest: 115 tests ok · expo-doctor: 18/18 · export android/ios ok.
+- Pendientes / riesgos:
+  - Edge-to-edge obligatorio en Android: el proyecto no usa safe area insets; revisar headers,
+    tab bar, botones inferiores y `Image.Gallery`. `StatusBar backgroundColor` ya no tiene efecto.
+  - Drawer de React Navigation 6 con Reanimated 4: probar abrir/cerrar y gestos. Fallback: Reanimated 3.x.
+  - Node ≥ 20.19.4 en EAS (local: 24.11).
+  - SDK 55 exige New Architecture (ya está activa por defecto) y elimina `expo-av`.

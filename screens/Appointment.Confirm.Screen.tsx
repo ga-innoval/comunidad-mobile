@@ -60,6 +60,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
         data: { data: 'goes here' },
       },
       trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: getReminderSeconds(date, time.text),
       },
     });
@@ -128,10 +129,8 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
       Notifications.addNotificationResponseReceivedListener((response) => {});
 
     return () => {
-      Notifications.removeNotificationSubscription(
-        notificationListener.current
-      );
-      Notifications.removeNotificationSubscription(responseListener.current);
+      notificationListener.current?.remove();
+      responseListener.current?.remove();
     };
   }, []);
 
