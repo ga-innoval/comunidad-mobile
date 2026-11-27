@@ -43,7 +43,7 @@ export function ImageGallery(props: any) {
 
   return (
     <View style={{ flex: 1 }}>
-      <StatusBar backgroundColor="black" style="light" />
+      <StatusBar style="light" />
       <Modal {...props} visible={visible}>
         {isMenuVisible && (
           <View style={[styles.previewContainer, styles.top]}>

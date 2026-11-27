@@ -142,3 +142,29 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   `App.tsx` (registro de push) y `Appointment.Confirm` (handler, recordatorio, listeners) lo usan.
   En builds de EAS no cambia nada. En Expo Go Android no se programa el recordatorio de la cita.
 - tsc: 24 · jest: 115 ok · export android/ios ok.
+
+## SDK 56 — 2026-11-27
+- Expo 56.0.24 · RN 0.85.3 · React 19.2.3 · Reanimated 4.3.1 / worklets 0.8.3 · screens 4.26 · TS 6.0.
+  Hermes V1 por defecto. Xcode mínimo 26.4, **iOS mínimo 16.4** (antes 15.1).
+- Dependencias: las 32 de `expo install --check` (incluye datetimepicker 9.1 y netinfo 12, majors).
+  `npm install` volvió a fallar con el lockfile viejo: se regeneró `package-lock.json`. Fuera de Expo
+  no cambió ninguna versión.
+- Cambios de código/config:
+  - `babel.config.js` + `babel/dotenv-project-only.js` (nuevo): Metro 56 carga la config de Babel sin
+    nombre de archivo, y `overrides` con `exclude: /node_modules/` truena ("Configuration contains
+    string/RegExp pattern, but no filename was passed to Babel"). El plugin nuevo envuelve a
+    react-native-dotenv y se salta archivos de `node_modules`. Verificado: `IS_JEST` de Reanimated queda
+    sin reemplazar y las variables de `@env` sí se inyectan.
+  - `tsconfig.json`: `"types": ["jest"]`. TS 6 ya no incluye `@types/*` automáticamente (tsc subía a 366).
+  - `app.json`: `splash` ya no es válido en el schema; se movió al plugin `expo-splash-screen` con la
+    misma imagen, `resizeMode` y color. **Revisar el splash en el build de EAS** (en Expo Go no se ve).
+  - `Image.Gallery`: se quita `backgroundColor` de `StatusBar` (la prop ya no existe; no tenía efecto
+    desde SDK 54 por edge-to-edge).
+- tsc: 24 (sin cambio) · jest: 115 ok · expo-doctor: 21/22 · export android/ios ok.
+  Verificado en simulador iOS con Expo Go 56.0.4: la app carga y el Drawer abre.
+- expo-doctor falla por la regresión de memoria de Hermes V1 en SDK 56 (expo/expo#46519); se corrige
+  en SDK 57 (`expo@57.0.9`). Aceptable porque el siguiente salto es 57.
+- Pendientes / riesgos:
+  - El Expo Go de SDK 56 no está en las tiendas: `npx expo start` lo instala en simulador/emulador.
+  - `expo/fetch` es el `fetch` global por defecto; el proyecto usa axios (XHR), sin impacto esperado.
+  - Probar el selector de fecha de Citas (datetimepicker 9) y `Buy.Confirm` (NetInfo 12).
