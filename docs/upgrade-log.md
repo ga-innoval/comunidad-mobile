@@ -85,3 +85,10 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   no duplicar el margen del tab bar.
 - `Onboarding.Screen`: al terminar, primero vuelve a mostrar el tab bar y después hace `popTo('Home')`.
 - Sin cambio en el margen superior: las pantallas con header ya lo manejan. Revisar Login/Registro (sin header).
+
+### SDK 54 — Botones del header en iOS 26 (liquid glass) (2026-11-27)
+- En iOS 26, `native-stack` envuelve `headerLeft`/`headerRight` en un botón de vidrio; el padding asimétrico
+  de los `Pressable` (pensado para Android) descentraba los íconos.
+- `navigation/index.tsx`: en iOS se quita ese padding y se usa `hitSlop={12}` para conservar el área táctil;
+  Android conserva el espaciado original. Aplica a 6 botones (Inicio ☰ y monedas, Trivia, Crédito, Eventos, Perfil).
+  Los headers del tab bar (Social, Agendar) son de JS y no tienen el efecto, sin cambio.

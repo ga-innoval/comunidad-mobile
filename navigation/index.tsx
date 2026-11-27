@@ -63,6 +63,16 @@ import { WalletCreatePin } from '../screens/Wallet.CreatePin';
 import { WalletModifyPin } from '../screens/Wallet.ModifyPin.Screen';
 import { OrganoMixtoScreen } from '../screens/Organo.Mixto.Screen';
 
+// iOS 26 (liquid glass) envuelve headerLeft/headerRight del native-stack en su propio botón
+// y el padding asimétrico descentra el ícono. En iOS se quita y el área táctil se mantiene
+// con hitSlop; en Android se conserva el espaciado original.
+const isIOS = Platform.OS === 'ios';
+const HEADER_HIT_SLOP = isIOS ? 12 : undefined;
+const headerLeftSpacing = isIOS
+  ? {}
+  : { marginRight: 16, paddingRight: 16, paddingVertical: 16 };
+const headerRightSpacing = isIOS ? {} : { paddingLeft: 16, paddingVertical: 16 };
+
 export default function Navigation() {
   const { appTheme } = React.useContext(ThemeContext);
   return (
@@ -304,11 +314,8 @@ function ProfileNavigator() {
           headerLeft: () => {
             return (
               <Pressable
-                style={{
-                  marginRight: 16,
-                  paddingRight: 16,
-                  paddingVertical: 16,
-                }}
+                hitSlop={HEADER_HIT_SLOP}
+                style={headerLeftSpacing}
                 onPress={() => {
                   navigation.openDrawer();
                 }}
@@ -365,11 +372,10 @@ function TriviaNavigator() {
           headerLeft: () => (
             <Pressable
               onPress={() => navigation.openDrawer()}
+              hitSlop={HEADER_HIT_SLOP}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.5 : 1,
-                marginRight: 16,
-                paddingRight: 16,
-                paddingVertical: 16,
+                ...headerLeftSpacing,
               })}
             >
               <FontAwesome5
@@ -459,11 +465,10 @@ function HomeNavigation() {
           headerLeft: () => (
             <Pressable
               onPress={() => navigation.openDrawer()}
+              hitSlop={HEADER_HIT_SLOP}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.5 : 1,
-                marginRight: 16,
-                paddingRight: 16,
-                paddingVertical: 16,
+                ...headerLeftSpacing,
               })}
             >
               <FontAwesome5
@@ -476,10 +481,10 @@ function HomeNavigation() {
           headerRight: () => (
             <Pressable
               onPress={() => navigation.navigate('RewardHome')}
+              hitSlop={HEADER_HIT_SLOP}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.5 : 1,
-                paddingLeft: 16,
-                paddingVertical: 16,
+                ...headerRightSpacing,
               })}
             >
               <FontAwesome5
@@ -568,11 +573,10 @@ function WalletNavigator() {
           headerLeft: () => (
             <Pressable
               onPress={() => navigation.openDrawer()}
+              hitSlop={HEADER_HIT_SLOP}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.5 : 1,
-                marginRight: 16,
-                paddingRight: 16,
-                paddingVertical: 16,
+                ...headerLeftSpacing,
               })}
             >
               <FontAwesome5
@@ -622,11 +626,10 @@ function EventsNavigator() {
           headerLeft: () => (
             <Pressable
               onPress={() => navigation.openDrawer()}
+              hitSlop={HEADER_HIT_SLOP}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.5 : 1,
-                marginRight: 16,
-                paddingRight: 16,
-                paddingVertical: 16,
+                ...headerLeftSpacing,
               })}
             >
               <FontAwesome5
