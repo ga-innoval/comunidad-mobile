@@ -84,7 +84,7 @@ function DrawerNavigator() {
 
   return (
     <Drawer.Navigator
-      initialRouteName="Home"
+      initialRouteName="Inicio"
       drawerContent={(props) => <DrawerContent {...props} />}
       screenOptions={{
         drawerActiveTintColor: primaryColor,
