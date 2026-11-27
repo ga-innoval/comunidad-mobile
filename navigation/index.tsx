@@ -751,6 +751,8 @@ function BottomTabNavigator() {
   return (
     <BottomTab.Navigator
       initialRouteName="TabHome"
+      // BottomInsetView (App.tsx) ya reserva la barra de navegación en Android.
+      safeAreaInsets={Platform.OS === 'android' ? { bottom: 0 } : undefined}
       screenOptions={{
         tabBarActiveTintColor: primaryColor,
         tabBarShowLabel: false,

@@ -75,3 +75,13 @@ Release al terminar: `1.5.0` / `versionCode 12`.
 - tsc: 24 errores (antes 25) · jest: 115 ok · expo-doctor: 18/18 · export android/ios ok.
 - Riesgos: `Trivia.Quiz` despacha `CommonActions.reset({ index: 1, routes: [1 ruta] })` al desmontarse (sin cambio);
   revisar que salir de la trivia regrese a la lista. Suggestions/Satisfaction navegan a `TabMenu`, que no existe (ya pasaba en v6).
+
+### SDK 54 — Barra de navegación de Android (edge-to-edge) (2026-11-27)
+- Problema: con edge-to-edge la barra de navegación del sistema es transparente y tapaba botones
+  (p. ej. "Siguiente" del Onboarding y el contenido inferior de las pantallas).
+- `components/Bottom.Inset.View.tsx` (nuevo): en Android envuelve la raíz de `App.tsx` y agrega
+  `paddingBottom` igual al inset inferior. En iOS no hace nada.
+- `navigation/index.tsx`: `BottomTab.Navigator` recibe `safeAreaInsets={{ bottom: 0 }}` en Android para
+  no duplicar el margen del tab bar.
+- `Onboarding.Screen`: al terminar, primero vuelve a mostrar el tab bar y después hace `popTo('Home')`.
+- Sin cambio en el margen superior: las pantallas con header ya lo manejan. Revisar Login/Registro (sin header).
