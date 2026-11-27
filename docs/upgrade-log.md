@@ -168,3 +168,19 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   - El Expo Go de SDK 56 no está en las tiendas: `npx expo start` lo instala en simulador/emulador.
   - `expo/fetch` es el `fetch` global por defecto; el proyecto usa axios (XHR), sin impacto esperado.
   - Probar el selector de fecha de Citas (datetimepicker 9) y `Buy.Confirm` (NetInfo 12).
+
+## SDK 57 — 2026-11-27
+- Expo 57.0.34 · RN 0.86.3 · React 19.2.3 · Reanimated 4.5.1 / worklets 0.10.1 · gesture-handler 2.32 ·
+  screens 4.26 (sin cambio). targetSdk/compileSdk 36, minSdk 24, Xcode mínimo 26.4, iOS mínimo 16.4.
+  Node ≥ 22.13 según la doc de SDK 57 (revisar la imagen de EAS).
+- Dependencias: las 23 de `expo install --check`. Se regeneró `package-lock.json` otra vez (ERESOLVE con el
+  viejo); fuera de Expo no cambió ninguna versión.
+- Cambios de código: ninguno. `babel/dotenv-project-only.js`, `utils/notifications.ts`, `blockedPermissions`
+  y el plugin de splash siguen funcionando.
+- tsc: 24 (sin cambio) · jest: 115 ok · expo-doctor: 21/21 (ya no marca la regresión de Hermes V1, corregida
+  en `expo@57.0.9`) · export android/ios ok. Verificado en simulador iOS con Expo Go 57.0.9: carga y Drawer abre.
+- Pendientes / riesgos:
+  - expo-notifications 57 ya no lanza al importarse en Expo Go Android (solo avisa). `loadNotifications()` se
+    deja igual por cambio mínimo; quitarlo permitiría probar el recordatorio local en Expo Go Android.
+  - `ImageManipulator.manipulateAsync` (`Image.Gallery`) está deprecado (sigue exportado).
+  - RN 0.86 corrige `Dimensions.window` en Android < 15 con edge-to-edge: revisar Galería y `Bottom.Inset.View`.
