@@ -2,7 +2,7 @@
   "expo": {
     "name": "Comunidad",
     "slug": "comalta",
-    "version": "1.4.6",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
@@ -14,7 +14,7 @@
       "**/*"
     ],
     "ios": {
-      "buildNumber": "1.4.6",
+      "buildNumber": "1.5.0",
       "supportsTablet": true,
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Permite acceder a la galería de fotos para subir imágenes"
@@ -22,7 +22,7 @@
       "bundleIdentifier": "com.innoval.comalta"
     },
     "android": {
-      "versionCode": 11,
+      "versionCode": 12,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"

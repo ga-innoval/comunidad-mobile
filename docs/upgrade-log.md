@@ -184,3 +184,27 @@ Release al terminar: `1.5.0` / `versionCode 12`.
     deja igual por cambio mínimo; quitarlo permitiría probar el recordatorio local en Expo Go Android.
   - `ImageManipulator.manipulateAsync` (`Image.Gallery`) está deprecado (sigue exportado).
   - RN 0.86 corrige `Dimensions.window` en Android < 15 con edge-to-edge: revisar Galería y `Bottom.Inset.View`.
+
+## SDK 58 — 2026-11-27 (último salto · release 1.5.0)
+- Expo 58 · RN 0.88.1 · React 19.3.0 · Reanimated 4.7.1 / worklets 0.13.0 · gesture-handler 3.3 (major) ·
+  screens 4.30 · safe-area-context 5.11 · webview 14.0.1 (major) · svg 15.16 · Jest 30.5 / jest-expo 58.
+  Node ≥ 22.13 (22), ≥ 24.3 (24) o 26+. targetSdk y Xcode mínimo exactos sin confirmar en el blog (revisar la imagen de EAS).
+- Dependencias: las 34 de `expo install --check`, puestas a mano y con `package-lock.json` regenerado.
+  Fuera de Expo solo cambiaron las que el SDK fija (lista de arriba + datetimepicker 9.2.1, lottie 7.5.1,
+  @types/react 19.3, @types/jest 30). `@react-navigation/drawer` 7 acepta RNGH ≥ 2, sin duplicados.
+- Cambios de código:
+  - `components/Themed.tsx`: RN 0.88 usa la Strict TypeScript API y `DefaultText["props"]` ya no existe →
+    `React.ComponentProps<typeof X>`, y `forwardRef` del `TextInput` tipado con `React.ComponentRef`. Solo tipos.
+  - Versión `1.5.0`: `app.json` (`version`, `ios.buildNumber`), `android.versionCode` 12 y `app.info.ts`
+    (estaba en 1.4.5 mientras `app.json` decía 1.4.6; quedan alineados).
+- tsc: 22 (antes 24) · jest: 115 ok · expo-doctor: 20/20 · export android/ios ok · `tools:node` = 2.
+  Verificado en simulador iOS con Expo Go 58.0.7: carga, Drawer abre y el pie muestra `beta 1.5.0`.
+- Pendientes / riesgos:
+  - Gesture Handler 3: `TouchableOpacity` de RNGH queda deprecado (sigue funcionando). Probar Chatbot, Citas,
+    Detalle de evento y el swipe del Drawer en Android.
+  - webview 14: probar la firma (`react-native-signature-canvas` 4.x).
+  - Metro avisa que `ImageBackground` está deprecado (Event.Details, Advertise.Card, MenuItem.Card); no se toca.
+  - Android release activa R8 por defecto; si el build de EAS falla por reflexión, desactivar con
+    `expo-build-properties` (`android.enableMinifyInReleaseBuilds: false`).
+  - `npm start --tunnel` ahora usa `@expo/ws-tunnel` y requiere `expo login` (`--tunnel ngrok` para el viejo).
+  - Android sin probar en emulador desde SDK 55.
