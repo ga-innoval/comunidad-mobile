@@ -12,7 +12,7 @@ import { TitleText } from '../components/StyledText';
 import { ClockTimer } from '../components/Trivia.Timer';
 import { PrimaryButton } from '../components/Primary.Button';
 import { Container } from '../components/Themed';
-import { Audio } from 'expo-av';
+import { useAudioPlayer } from 'expo-audio';
 
 import { theme } from '../constants/Theme';
 
@@ -45,7 +45,11 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
   const [selectedAnswer, setSelectedAnswer] = useState<string>('');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isStarted, setIsStarted] = useState(false);
-  const [sound, setSound] = useState<any>();
+  const correctPlayer = useAudioPlayer(require('../assets/sounds/correct.mp3'));
+  const wrongPlayer = useAudioPlayer(require('../assets/sounds/wrong.mp3'));
+  const timeOverPlayer = useAudioPlayer(
+    require('../assets/sounds/time_over.mp3')
+  );
   const [results, setResults] = useState<TriviaResult[]>([]);
   const [notInTime, setNotInTime] = useState(true);
 
@@ -103,15 +107,15 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
   };
 
   async function playSound(effect: string) {
-    const { sound } = await Audio.Sound.createAsync(
+    const player =
       effect === 'correct'
-        ? require('../assets/sounds/correct.mp3')
+        ? correctPlayer
         : effect === 'wrong'
-        ? require('../assets/sounds/wrong.mp3')
-        : require('../assets/sounds/time_over.mp3')
-    );
-    setSound(sound);
-    await sound.playAsync();
+        ? wrongPlayer
+        : timeOverPlayer;
+    // expo-audio no rebobina al terminar; useAudioPlayer libera el player al desmontar.
+    await player.seekTo(0);
+    player.play();
   }
 
   const handleTimeOver = () => {
@@ -128,14 +132,6 @@ export const QuizScreen = ({ route, navigation }: QuizScreenProps) => {
       });
     }
   };
-
-  useEffect(() => {
-    return sound
-      ? () => {
-          sound.unloadAsync();
-        }
-      : undefined;
-  }, [sound]);
 
   useEffect(() => {
     return () => {

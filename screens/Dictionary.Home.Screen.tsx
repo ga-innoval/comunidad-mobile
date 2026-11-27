@@ -6,7 +6,7 @@ import { HeaderText } from '../components/StyledText';
 import { Loader } from '../components/Loader';
 import { UnavailableContent } from '../components/Unavailable.Content';
 
-import { Audio } from 'expo-av';
+import { useAudioPlayer } from 'expo-audio';
 
 import { theme } from '../constants/Theme';
 import { backend } from '../constants/Backend';
@@ -26,6 +26,7 @@ export function DictionaryHomeScreen() {
   const [languages, setLanguages] = useState<Language[]>([]);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('');
   const [error, setError] = useState<boolean>(false);
+  const audioPlayer = useAudioPlayer(null);
 
   const filteredList = useMemo(
     () => translations.filter((item) => item),
@@ -65,10 +66,8 @@ export function DictionaryHomeScreen() {
   };
 
   const handlePlayAudio = async (audioUri: string) => {
-    const { sound } = await Audio.Sound.createAsync({
-      uri: audioUri,
-    });
-    sound.playAsync();
+    audioPlayer.replace({ uri: audioUri });
+    audioPlayer.play();
   };
 
   useEffect(() => {
