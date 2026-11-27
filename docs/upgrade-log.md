@@ -128,3 +128,17 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   - react-native-screens 4.23 ya soporta `headerLeftBackgroundVisible: false` (oculta el vidrio de iOS 26).
     Se deja la caja de 32×32 que ya se validó; cambiarlo es decisión de diseño.
   - Probar Drawer y gestos con Reanimated 4.2 / worklets 0.7, y `LayoutAnimation` en Android.
+
+### SDK 55 — Crash al abrir en iOS y Android (2026-11-27)
+- **iOS (crash nativo sin mensaje)**: `TypeError: sv.addListener is not a function` en un mapper de Reanimated.
+  Causa: `react-native-dotenv` reemplaza cualquier `process.env.X` (también en `node_modules`) con el
+  entorno del proceso que transforma. En SDK 55 los workers de Metro traen `JEST_WORKER_ID`, así que
+  `IS_JEST = !!process.env.JEST_WORKER_ID` de Reanimated quedaba como `!!"7"`; Reanimated creaba shared
+  values de web y el hilo de UI tronaba. Fix: `babel.config.js` aplica `module:react-native-dotenv` solo
+  fuera de `node_modules` (`overrides` + `exclude`). Verificado en simulador iOS: la app carga y el Drawer abre.
+  Al probar en un SDK nuevo, reiniciar Metro con `npx expo start -c`.
+- **Android Expo Go**: en SDK 55 importar `expo-notifications` en Expo Go Android lanza error al cargar.
+  `utils/notifications.ts` (nuevo) expone `loadNotifications()`, que devuelve `null` en Expo Go Android;
+  `App.tsx` (registro de push) y `Appointment.Confirm` (handler, recordatorio, listeners) lo usan.
+  En builds de EAS no cambia nada. En Expo Go Android no se programa el recordatorio de la cita.
+- tsc: 24 · jest: 115 ok · export android/ios ok.

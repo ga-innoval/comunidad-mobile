@@ -22,10 +22,13 @@ import { useAppContext } from '../App.Provider';
 import { errorColor } from '../constants/Colors';
 import { ThemeContext } from '../Theme.Provider';
 
-import * as Notifications from 'expo-notifications';
 import { getReminderSeconds } from '../logic/appointments';
+import { loadNotifications } from '../utils/notifications';
 
-Notifications.setNotificationHandler({
+// null en Expo Go Android (ver utils/notifications.ts).
+const Notifications = loadNotifications();
+
+Notifications?.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
     shouldPlaySound: false,
@@ -53,6 +56,9 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
   const responseListener = React.useRef();
 
   async function schedulePushNotification() {
+    if (!Notifications) {
+      return;
+    }
     await Notifications.scheduleNotificationAsync({
       content: {
         title: 'Tienes una cita 📅',
@@ -101,7 +107,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
           setMessage('Cita cancelada con éxito');
           if (res.data) {
             setSuccess(true);
-            Notifications.cancelAllScheduledNotificationsAsync();
+            Notifications?.cancelAllScheduledNotificationsAsync();
           } else {
             setError(true);
           }
@@ -119,6 +125,10 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
     registerForPushNotificationsAsync().then((token) =>
       setExpoPushToken(token)
     );
+
+    if (!Notifications) {
+      return;
+    }
 
     notificationListener.current =
       Notifications.addNotificationReceivedListener((notification) => {
@@ -181,6 +191,9 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
 };
 
 async function registerForPushNotificationsAsync() {
+  if (!Notifications) {
+    return;
+  }
   let token;
   const { status: existingStatus } = await Notifications.getPermissionsAsync();
   let finalStatus = existingStatus;
