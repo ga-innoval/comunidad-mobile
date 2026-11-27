@@ -66,12 +66,22 @@ import { OrganoMixtoScreen } from '../screens/Organo.Mixto.Screen';
 // iOS 26 (liquid glass) envuelve headerLeft/headerRight del native-stack en su propio botón
 // y el padding asimétrico descentra el ícono. En iOS se quita y el área táctil se mantiene
 // con hitSlop; en Android se conserva el espaciado original.
+// react-native-screens 4.16 (fijado por SDK 54) no soporta ocultar ese fondo
+// (`headerLeftBackgroundVisible`), así que el ícono va en una caja cuadrada centrada.
 const isIOS = Platform.OS === 'ios';
-const HEADER_HIT_SLOP = isIOS ? 12 : undefined;
+const HEADER_HIT_SLOP = isIOS ? 6 : undefined;
+const iosHeaderButtonBox = {
+  width: 32,
+  height: 32,
+  alignItems: 'center',
+  justifyContent: 'center',
+} as const;
 const headerLeftSpacing = isIOS
-  ? {}
+  ? iosHeaderButtonBox
   : { marginRight: 16, paddingRight: 16, paddingVertical: 16 };
-const headerRightSpacing = isIOS ? {} : { paddingLeft: 16, paddingVertical: 16 };
+const headerRightSpacing = isIOS
+  ? iosHeaderButtonBox
+  : { paddingLeft: 16, paddingVertical: 16 };
 
 export default function Navigation() {
   const { appTheme } = React.useContext(ThemeContext);

@@ -92,3 +92,6 @@ Release al terminar: `1.5.0` / `versionCode 12`.
 - `navigation/index.tsx`: en iOS se quita ese padding y se usa `hitSlop={12}` para conservar el área táctil;
   Android conserva el espaciado original. Aplica a 6 botones (Inicio ☰ y monedas, Trivia, Crédito, Eventos, Perfil).
   Los headers del tab bar (Social, Agendar) son de JS y no tienen el efecto, sin cambio.
+- Ajuste: aun sin padding, iOS dejaba el ícono pegado a la izquierda dentro del vidrio. En iOS el ícono va
+  en una caja de 32×32 centrada (`hitSlop` 6). Ocultar el fondo (`headerLeftBackgroundVisible`) requiere
+  react-native-screens ≥ 4.30 y SDK 54 fija 4.16: revisarlo en un SDK posterior.
