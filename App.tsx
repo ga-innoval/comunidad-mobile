@@ -26,6 +26,7 @@ import { Platform, UIManager } from 'react-native';
 import { Loader } from './components/Loader';
 
 import { ChangePasswordScreen } from './screens/Change.Password.Screen';
+import { BottomInsetView } from './components/Bottom.Inset.View';
 import { ThemeProvider } from './Theme.Provider';
 import { secureSave, storeIsPrivacyTermsSigned } from './utils/storage';
 
@@ -239,15 +240,17 @@ export default function App() {
     <SafeAreaProvider>
       <ThemeProvider>
         <AuthContext.Provider value={authContext}>
-          {loginState.user ? (
-            loginState.user.passChanged === false ? (
-              <ChangePasswordScreen />
+          <BottomInsetView>
+            {loginState.user ? (
+              loginState.user.passChanged === false ? (
+                <ChangePasswordScreen />
+              ) : (
+                <Navigation />
+              )
             ) : (
-              <Navigation />
-            )
-          ) : (
-            <LoginNavigation />
-          )}
+              <LoginNavigation />
+            )}
+          </BottomInsetView>
         </AuthContext.Provider>
       </ThemeProvider>
     </SafeAreaProvider>

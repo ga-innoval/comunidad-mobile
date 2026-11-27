@@ -10,8 +10,8 @@ export function OnboardingScreen({ navigation }: any) {
 
   const finish = async () => {
     await setIsFirstTime(false);
-    navigation.popTo("Home");
     navigation.getParent().setOptions({ tabBarStyle: { display: "flex" } });
+    navigation.popTo("Home");
   };
 
   return (
