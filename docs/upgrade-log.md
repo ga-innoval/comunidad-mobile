@@ -108,3 +108,23 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   `RECORD_AUDIO` y `FOREGROUND_SERVICE_MEDIA_PLAYBACK`; se quitan con `android.blockedPermissions` para que
   Google Play no pida justificar micrófono ni servicio en primer plano. Verificado en `expo config --type introspect`.
 - tsc: 24 · jest: 115 ok · export android/ios ok.
+
+## SDK 55 — 2026-11-27
+- Expo 55.0.32 · RN 0.83.10 · React 19.2.0 · Reanimated 4.2.1 / worklets 0.7.4 · react-native-screens 4.23.
+  New Architecture obligatoria (ya estaba activa). Xcode mínimo 26.
+- Dependencias cambiadas: todas las de `expo install --check` (32 paquetes, incluidos jest-expo,
+  babel-preset-expo y `@types/react` 19.2). `expo install --fix` falló por ERESOLVE con el lockfile viejo,
+  así que las versiones se pusieron a mano y **se regeneró `package-lock.json`**. Fuera de Expo solo
+  cambiaron parches (socket.io-client 4.8.4, @babel/core, eslint-config-prettier, react-native-dotenv);
+  `react-native-onboarding-swiper` se fijó en `~1.3.0` para no subir a 1.4.
+  - Se quita `@react-native-community/masked-view`: nativo, sin releases desde 2022 y sin imports en el código.
+  - `expo-av` ya se había migrado a `expo-audio` (ver sección anterior).
+- Cambios de código: ninguno.
+- tsc: 24 errores (sin cambio) · jest: 115 ok · expo-doctor: 20/20 · export android/ios ok.
+- Pendientes / riesgos:
+  - RN 0.82+ reporta en Metro las promesas rechazadas sin `catch` (LogBox las oculta en la app).
+    En Expo Go Android, `getExpoPushTokenAsync` ahora lanza error: `signIn` (App.tsx) y `Appointment.Confirm`
+    lo llaman sin `catch`, pero no bloquea el login ni la pantalla.
+  - react-native-screens 4.23 ya soporta `headerLeftBackgroundVisible: false` (oculta el vidrio de iOS 26).
+    Se deja la caja de 32×32 que ya se validó; cambiarlo es decisión de diseño.
+  - Probar Drawer y gestos con Reanimated 4.2 / worklets 0.7, y `LayoutAnimation` en Android.
