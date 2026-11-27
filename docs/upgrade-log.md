@@ -71,6 +71,7 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   `Wallet.CreatePin` → WalletHome, `Trivia.Result` → TriviaScreenHome, `Appointment.Confirm` → AppointmentMenu (2),
   `Event.Enroll.Team` → EventsHome, `Onboarding` → Home, `Forgot.Password` y `Register` → LoginScreen.
   No hay navegaciones a pantallas de navegadores hijos por nombre, así que no hace falta `navigationInChildEnabled`.
+  El Drawer tenía `initialRouteName="Home"` (no existe; v6 caía en la primera pantalla y v7 lanza error) → `"Inicio"`.
 - tsc: 24 errores (antes 25) · jest: 115 ok · expo-doctor: 18/18 · export android/ios ok.
 - Riesgos: `Trivia.Quiz` despacha `CommonActions.reset({ index: 1, routes: [1 ruta] })` al desmontarse (sin cambio);
   revisar que salir de la trivia regrese a la lista. Suggestions/Satisfaction navegan a `TabMenu`, que no existe (ya pasaba en v6).
