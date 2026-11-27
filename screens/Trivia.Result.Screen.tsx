@@ -153,7 +153,7 @@ export const TriviaResultScreen = ({ route, navigation }: QuizScreenProps) => {
           <PrimaryButton
             text="TERMINAR"
             handlePress={() => {
-              navigation.navigate('TriviaScreenHome');
+              navigation.popTo('TriviaScreenHome');
             }}
             isLoading={false}
           />

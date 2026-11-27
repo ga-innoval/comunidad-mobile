@@ -336,7 +336,7 @@ export function EventEnrollTeam({ route, navigation }: any) {
         iconColor={modal.iconColor}
         onPress={() => {
           if (modal.text.includes('registrado')) {
-            navigation.navigate('EventsHome');
+            navigation.popTo('EventsHome');
           }
           if (modal.text.includes('actualizado')) {
             navigation.goBack();

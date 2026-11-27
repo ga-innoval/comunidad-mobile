@@ -57,3 +57,20 @@ Release al terminar: `1.5.0` / `versionCode 12`.
   - Drawer de React Navigation 6 con Reanimated 4: probar abrir/cerrar y gestos. Fallback: Reanimated 3.x.
   - Node ≥ 20.19.4 en EAS (local: 24.11).
   - SDK 55 exige New Architecture (ya está activa por defecto) y elimina `expo-av`.
+
+### SDK 54 — React Navigation 6 → 7 (2026-11-27)
+- Motivo: en el emulador de Android el Drawer v6 tronaba al arrancar (`Cannot read property 'prototype'
+  of undefined` en `legacy/Drawer.tsx`). El Drawer v6 decide su implementación con
+  `Reanimated.isConfigured()`, que ya no existe en Reanimated 4, y cae en la legacy (API v1).
+  La moderna usa `useAnimatedGestureHandler`, que también se eliminó. La última versión 6.x (6.7.2) tiene el mismo código.
+  Volver a Reanimated 3 no sirve: el Expo Go de SDK 54 trae Reanimated 4 nativo.
+- Paquetes: `@react-navigation/native` 7.5, `native-stack` 7.21, `drawer` 7.14 (usa `react-native-drawer-layout`),
+  `bottom-tabs` 7.22.
+- Cambios de código: en v7 `navigate` ya no regresa a una pantalla que ya está en el stack (la agrega encima).
+  Las navegaciones que regresaban pasan a `popTo`:
+  `Wallet.CreatePin` → WalletHome, `Trivia.Result` → TriviaScreenHome, `Appointment.Confirm` → AppointmentMenu (2),
+  `Event.Enroll.Team` → EventsHome, `Onboarding` → Home, `Forgot.Password` y `Register` → LoginScreen.
+  No hay navegaciones a pantallas de navegadores hijos por nombre, así que no hace falta `navigationInChildEnabled`.
+- tsc: 24 errores (antes 25) · jest: 115 ok · expo-doctor: 18/18 · export android/ios ok.
+- Riesgos: `Trivia.Quiz` despacha `CommonActions.reset({ index: 1, routes: [1 ruta] })` al desmontarse (sin cambio);
+  revisar que salir de la trivia regrese a la lista. Suggestions/Satisfaction navegan a `TabMenu`, que no existe (ya pasaba en v6).
