@@ -95,3 +95,16 @@ Release al terminar: `1.5.0` / `versionCode 12`.
 - Ajuste: aun sin padding, iOS dejaba el ícono pegado a la izquierda dentro del vidrio. En iOS el ícono va
   en una caja de 32×32 centrada (`hitSlop` 6). Ocultar el fondo (`headerLeftBackgroundVisible`) requiere
   react-native-screens ≥ 4.30 y SDK 54 fija 4.16: revisarlo en un SDK posterior.
+
+### Previo a SDK 55 — `expo-av` → `expo-audio` (2026-11-27)
+- SDK 55 elimina `expo-av`. Se migra en SDK 54 (`expo-audio` ~1.1) para probarlo antes del salto.
+- `Trivia.Quiz.Screen`: tres `useAudioPlayer` (correct, wrong, time_over); `playSound` hace `seekTo(0)` + `play()`.
+  Se quitan el estado `sound` y el `useEffect` con `unloadAsync` (el hook libera al desmontar).
+- `Dictionary.Home.Screen`: un `useAudioPlayer(null)` con `replace({ uri })` + `play()`. Antes nunca se
+  descargaba el sonido; ahora se libera al desmontar.
+- Modo silencio en iOS: sin `setAudioModeAsync`, iOS usa la sesión por defecto (`soloAmbient`), que respeta
+  el switch igual que `expo-av`. Sin cambio de comportamiento.
+- `app.json`: no se agrega el plugin `expo-audio` (agrega micrófono). El manifest de la librería declara
+  `RECORD_AUDIO` y `FOREGROUND_SERVICE_MEDIA_PLAYBACK`; se quitan con `android.blockedPermissions` para que
+  Google Play no pida justificar micrófono ni servicio en primer plano. Verificado en `expo config --type introspect`.
+- tsc: 24 · jest: 115 ok · export android/ios ok.
