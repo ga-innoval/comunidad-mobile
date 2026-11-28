@@ -46,6 +46,7 @@ import {
   MENU_SURVEY_HOUR,
   applyLocationUpdate,
   getCampoToSync,
+  getSignInErrorMessage,
   initialLoginState,
   loginReducer,
   mapTokenResponseToUser,
@@ -150,9 +151,7 @@ export default function App() {
             });
           })
           .catch((error) => {
-            if (error.response.status === 401) {
-              throw new Error('Usuario o contraseña incorrectos');
-            }
+            throw new Error(getSignInErrorMessage(error));
           });
       },
 

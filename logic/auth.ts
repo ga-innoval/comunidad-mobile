@@ -151,3 +151,20 @@ export function validatePasswordChange(
   }
   return null;
 }
+
+/**
+ * Mensaje para el usuario cuando falla el login.
+ * Sin `response` es un error de red (o uno lanzado después del login, al guardar la sesión).
+ */
+export function getSignInErrorMessage(error: {
+  response?: { status?: number };
+  isAxiosError?: boolean;
+}) {
+  if (error?.response?.status === 401) {
+    return 'Usuario o contraseña incorrectos';
+  }
+  if (error?.isAxiosError && !error.response) {
+    return 'No hay conexión. Revisa tu internet e intenta de nuevo.';
+  }
+  return 'No se pudo iniciar sesión. Intenta más tarde.';
+}
