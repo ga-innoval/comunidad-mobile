@@ -65,7 +65,7 @@ export function WalletCreatePin({ navigation, route }: any) {
         await altatecaWeb.get(
           `clickbalance_api/GestionCredito?codigo_empleado=${
             appContext.user.id
-          }&id_campo=${appContext.user.locationId}&nip=${joinPin(
+          }&id_campo=${appContext.user.location_id}&nip=${joinPin(
             pin
           )}&movimiento=ACTIVAR_CREDITO`
         );

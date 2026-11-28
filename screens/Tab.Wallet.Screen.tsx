@@ -63,7 +63,7 @@ export function TabWalletScreen({ navigation }: { navigation: any }) {
 
     try {
       const res = await altatecaWeb.get(
-        `clickbalance_api/consultarCreditoActivo?codigo_empleado=${appContext.user.id}&id_campo=${appContext.user.locationId}`
+        `clickbalance_api/consultarCreditoActivo?codigo_empleado=${appContext.user.id}&id_campo=${appContext.user.location_id}`
       );
 
       setBalance({

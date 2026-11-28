@@ -1,6 +1,7 @@
 import {
   applyLocationUpdate,
   getCampoToSync,
+  getSignInErrorMessage,
   initialLoginState,
   loginReducer,
   mapTokenResponseToUser,
@@ -245,5 +246,28 @@ describe('validatePasswordChange', () => {
         DEFAULT
       )
     ).toBeNull();
+  });
+});
+
+describe('getSignInErrorMessage', () => {
+  it('401: credenciales incorrectas', () => {
+    expect(
+      getSignInErrorMessage({ isAxiosError: true, response: { status: 401 } })
+    ).toBe('Usuario o contraseña incorrectos');
+  });
+
+  it('error de red (sin response)', () => {
+    expect(getSignInErrorMessage({ isAxiosError: true })).toBe(
+      'No hay conexión. Revisa tu internet e intenta de nuevo.'
+    );
+  });
+
+  it('cualquier otro error da un mensaje genérico', () => {
+    expect(
+      getSignInErrorMessage({ isAxiosError: true, response: { status: 500 } })
+    ).toBe('No se pudo iniciar sesión. Intenta más tarde.');
+    expect(getSignInErrorMessage(new Error('x') as any)).toBe(
+      'No se pudo iniciar sesión. Intenta más tarde.'
+    );
   });
 });
