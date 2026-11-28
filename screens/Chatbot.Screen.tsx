@@ -53,7 +53,7 @@ const initialMessage = {
 };
 
 export function ChatbotScreen() {
-  const chatScrollRef: any = useRef();
+  const chatScrollRef: any = useRef(null);
 
   let isMounted = true;
 

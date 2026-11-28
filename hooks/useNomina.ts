@@ -26,7 +26,7 @@ export function useNomina(employee_code: string) {
         if (error.response?.status) {
           setDetails((prev) => ({
             ...prev,
-            errorCode: error.response?.status,
+            errorCode: error.response?.status ?? null,
           }));
           return;
         }

@@ -10,10 +10,10 @@ type PinInputProps = {
 };
 
 export function PinInput(props: PinInputProps) {
-  const inputRef = useRef<any>();
-  const inputRef2 = useRef<any>();
-  const inputRef3 = useRef<any>();
-  const inputRef4 = useRef<any>();
+  const inputRef = useRef<any>(null);
+  const inputRef2 = useRef<any>(null);
+  const inputRef3 = useRef<any>(null);
+  const inputRef4 = useRef<any>(null);
 
   return (
     <View style={styles.inputContainer}>

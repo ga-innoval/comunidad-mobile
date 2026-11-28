@@ -142,7 +142,7 @@ export function TabHomeScreen({ navigation }: any) {
               lekuk sjulel a wo’tanik (tzotzil)
             </TitleText>
           </View>
-          <WeatherCard location={appContext.user.location} />
+          <WeatherCard />
 
           {/* Nomina direct access start */}
           <NominaDirectAccess

@@ -30,7 +30,8 @@ const Notifications = loadNotifications();
 
 Notifications?.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
   }),
@@ -51,9 +52,9 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
   );
 
   const [expoPushToken, setExpoPushToken] = React.useState('');
-  const [notification, setNotification] = React.useState(false);
-  const notificationListener = React.useRef();
-  const responseListener = React.useRef();
+  const [notification, setNotification] = React.useState<unknown>(null);
+  const notificationListener = React.useRef<{ remove: () => void } | null>(null);
+  const responseListener = React.useRef<{ remove: () => void } | null>(null);
 
   async function schedulePushNotification() {
     if (!Notifications) {
@@ -123,7 +124,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
 
   React.useEffect(() => {
     registerForPushNotificationsAsync().then((token) =>
-      setExpoPushToken(token)
+      setExpoPushToken(token ?? '')
     );
 
     if (!Notifications) {

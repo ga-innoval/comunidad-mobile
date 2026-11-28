@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { primaryColor } from '../constants/Colors';
 import { TitleText } from './StyledText';
 
-export function CreditCard({ holdersName }) {
+export function CreditCard({ holdersName }: { holdersName: string }) {
   return (
     <LinearGradient
       colors={['#67D85B', primaryColor]}
