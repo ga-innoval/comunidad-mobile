@@ -1,24 +1,17 @@
 import moment from 'moment';
 import 'moment/locale/es';
 
-export type EventStatus = 'active' | 'finished' | 'endsToday';
+export type EventStatus = 'active' | 'finished';
 
 /**
  * Estado de un evento comparando fechas 'YYYY-MM-DD' como texto.
- * GOTCHA: el último día (`endsToday`) la pantalla de detalle no muestra ni el
- * botón de inscripción ni "El evento ya terminó".
+ * El último día (`end_date === hoy`) el evento sigue activo.
  */
 export function getEventStatus(
   endDate: string,
   today: string = moment().format('YYYY-MM-DD')
 ): EventStatus {
-  if (endDate > today) {
-    return 'active';
-  }
-  if (endDate < today) {
-    return 'finished';
-  }
-  return 'endsToday';
+  return endDate >= today ? 'active' : 'finished';
 }
 
 export function formatEventDate(date: string) {

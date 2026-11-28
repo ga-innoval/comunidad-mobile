@@ -45,6 +45,11 @@ export const AppointmentCreateScreen = (props: AppointmentCreateProps) => {
   const fetchAvailability = async () => {
     const camposNames = campos.map((campo) => campo.name);
     const locationIndex = camposNames.indexOf(appContext.user.locationName);
+    if (locationIndex === -1) {
+      // El campo del usuario no tiene clínica: se muestra "No hay clínicas disponibles".
+      setIsLoading(false);
+      return;
+    }
 
     const data = {
       id_campo: campos[locationIndex].id,
@@ -58,7 +63,11 @@ export const AppointmentCreateScreen = (props: AppointmentCreateProps) => {
           setMenu(res.data);
         }
       })
-      .catch((err) => {});
+      .catch((err) => {
+        if (mounted) {
+          setIsLoading(false);
+        }
+      });
   };
 
   useEffect(() => {

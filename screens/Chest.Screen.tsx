@@ -203,9 +203,7 @@ export const ChestScreen = ({ navigation }: any) => {
           <View>
             <View style={[styles.center, styles.row]}>
               <TitleText>¡ Has ganado</TitleText>
-              {/* GOTCHA: el tipo nunca es 'points' ('xp' | 'coins'), así que
-                  los premios de monedas se muestran como XP. */}
-              {(awards[winnerPrize].type as string) === 'points' ? (
+              {awards[winnerPrize].type === 'coins' ? (
                 <UvaCoins points={awards[winnerPrize].value} />
               ) : (
                 <XpPoints points={awards[winnerPrize].value} />
