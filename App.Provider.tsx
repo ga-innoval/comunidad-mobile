@@ -71,6 +71,6 @@ export const getPushToken = async () => {
 
 export const removePushToken = async () => {
   try {
-    await AsyncStorage.removeItem(menuSurveyKey);
+    await AsyncStorage.removeItem(pushTokenKey);
   } catch {}
 };

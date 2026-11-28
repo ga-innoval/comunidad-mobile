@@ -55,7 +55,8 @@ describe('mapTokenResponseToUser', () => {
     expect(user.apellido_materno_empleado).toBeNull();
   });
 
-  it('GOTCHA: la sesión no tiene token.access ni locationId', () => {
+  // Las pantallas deben leer user.accessToken y user.location_id.
+  it('la sesión no tiene token.access ni locationId', () => {
     const user: any = mapTokenResponseToUser(tokenData, 'acc');
     expect(user.token).toBeUndefined();
     expect(user.locationId).toBeUndefined();

@@ -12,6 +12,7 @@ import {
   getMenuSurvey,
   setPushToken,
   getPushToken,
+  removePushToken,
 } from './App.Provider';
 import Navigation from './navigation';
 
@@ -28,10 +29,15 @@ import { Loader } from './components/Loader';
 import { ChangePasswordScreen } from './screens/Change.Password.Screen';
 import { BottomInsetView } from './components/Bottom.Inset.View';
 import { ThemeProvider } from './Theme.Provider';
-import { secureSave, storeIsPrivacyTermsSigned } from './utils/storage';
+import {
+  deleteSecureItem,
+  secureSave,
+  storeIsPrivacyTermsSigned,
+} from './utils/storage';
 
 import { LogBox } from 'react-native';
 import {
+  clearAuthInterceptors,
   setAccessTokenInterceptor,
   setRefreshTokenInterceptor,
 } from './utils/backend';
@@ -61,7 +67,10 @@ export default function App() {
   const signOut = async () => {
     const session = await getUserSession();
     const token = await getPushToken();
-    if (token) {
+    // Primero se quitan los interceptores: si el token ya expiró, delete_device no debe
+    // disparar otro refresh (y otro signOut).
+    clearAuthInterceptors();
+    if (token && session) {
       try {
         await backend.post(
           'notificaciones/delete_device/',
@@ -71,13 +80,18 @@ export default function App() {
           },
           {
             headers: {
-              Authorization: `Bearer ${session.token.access}`,
+              Authorization: `Bearer ${session.accessToken}`,
             },
           }
         );
       } catch (error) {}
     }
-    removeUserSession();
+    await removePushToken();
+    await deleteSecureItem(
+      'refreshToken',
+      'Hubo un problema al borrar el token de refrescamiento'
+    );
+    await removeUserSession();
     dispatch({ type: 'LOGOUT' });
   };
 

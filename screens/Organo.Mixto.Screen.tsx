@@ -37,7 +37,7 @@ export const OrganoMixtoScreen = () => {
         },
         {
           headers: {
-            Authorization: `Bearer ${user.token.access}`,
+            Authorization: `Bearer ${user.accessToken}`,
           },
         }
       );
@@ -54,7 +54,7 @@ export const OrganoMixtoScreen = () => {
         `api/validar_termos/?codigo_empleado=${user.username}`,
         {
           headers: {
-            Authorization: `Bearer ${user.token.access}`,
+            Authorization: `Bearer ${user.accessToken}`,
           },
         }
       );

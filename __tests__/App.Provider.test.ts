@@ -47,13 +47,11 @@ describe('push token', () => {
     expect(await getPushToken()).toBe('ExponentPushToken[x]');
   });
 
-  // GOTCHA (ver CLAUDE.md): removePushToken borra la llave de la encuesta, no la del token.
-  // Este test documenta el comportamiento actual; cámbialo cuando se corrija el bug.
-  it('GOTCHA: removePushToken borra menuSurvey y deja el push token', async () => {
+  it('removePushToken borra el push token y no toca la encuesta', async () => {
     await setPushToken('tok');
     await setMenuSurvey('true');
     await removePushToken();
-    expect(await getPushToken()).toBe('tok');
-    expect(await getMenuSurvey()).toBe('');
+    expect(await getPushToken()).toBeNull();
+    expect(await getMenuSurvey()).toBe('true');
   });
 });
