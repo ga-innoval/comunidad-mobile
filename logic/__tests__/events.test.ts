@@ -11,8 +11,8 @@ describe('getEventStatus', () => {
     expect(getEventStatus('2024-04-15', today)).toBe('finished');
   });
 
-  it('GOTCHA: el último día no es ni activo ni terminado', () => {
-    expect(getEventStatus('2024-04-16', today)).toBe('endsToday');
+  it('el último día sigue activo', () => {
+    expect(getEventStatus('2024-04-16', today)).toBe('active');
   });
 });
 

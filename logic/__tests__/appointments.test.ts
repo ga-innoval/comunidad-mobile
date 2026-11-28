@@ -20,8 +20,8 @@ describe('getReminderSeconds', () => {
     expect(getReminderSeconds(date, '08:30', now)).toBe(-0.5 * 3600);
   });
 
-  it('GOTCHA: una fecha elegida de noche se recorre al día siguiente (UTC)', () => {
+  it('una fecha elegida de noche se queda en el mismo día (hora local)', () => {
     const date = new Date('2024-04-16T20:00:00'); // 02:00 del 17 en UTC
-    expect(getReminderSeconds(date, '10:30', now)).toBe((24 + 1.5) * 3600);
+    expect(getReminderSeconds(date, '10:30', now)).toBe(1.5 * 3600);
   });
 });
