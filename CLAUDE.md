@@ -18,8 +18,7 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 
 ## Comandos
 
-- `npx tsc --noEmit` — línea base actual: 22 errores (ver `docs/upgrade-log.md`). La regla
-  es no agregar errores nuevos, no llegar a 0.
+- `npx tsc --noEmit` — debe quedar en 0 errores.
 - `npm run test:ci` — tests sin modo watch (`npm test` usa `--watchAll`).
 - `npx expo-doctor` y `npx expo install --check` — compatibilidad de dependencias.
 - `npx expo start` — el usuario prueba en **Expo Go en modo dev**.
@@ -66,33 +65,18 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
   prueba tal como está, en un test con prefijo `GOTCHA:`. Al corregir el bug, ese test se actualiza
   a propósito en el mismo commit.
 
-## Gotchas conocidos (no corregir durante el upgrade salvo que lo bloqueen)
+## Gotchas conocidos
 
-- La sesión guarda `user.accessToken`, pero `screens/Organo.Mixto.Screen.tsx` y `signOut`
-  en `App.tsx` leen `user.token.access`. Lanza un TypeError que se traga en silencio:
-  Órgano Mixto cae al estado de error y `notificaciones/delete_device/` nunca se llama al
-  cerrar sesión.
-- `setAccessTokenInterceptor` / `setRefreshTokenInterceptor` agregan un interceptor nuevo
-  en cada llamada sin quitar el anterior, así que se acumulan con cada login, restauración o refresh.
-- En el interceptor de refresh, la condición `error.response.status === 403` revisa el
-  error original y no el del refresh. El refresh token nuevo tampoco se guarda.
-- `removePushToken` borra `menuSurveyKey` en vez de `pushTokenKey`.
-- `signOut` no borra `refreshToken` de SecureStore.
+- La sesión guarda `user.accessToken` y `user.location_id` (no `user.token.access` ni `locationId`).
+- Tras un refresh solo se actualiza el interceptor; `user.accessToken` en AsyncStorage queda viejo,
+  así que las pantallas que mandan `Authorization` explícito usan ese token y dependen del refresh.
 - `LogBox.ignoreAllLogs()` en `App.tsx` oculta todos los warnings, incluidos los de deprecación.
   Durante el upgrade revisa la terminal de Metro, no la app.
-- `Tab.Wallet.Screen` y `Wallet.CreatePin` mandan `id_campo=${appContext.user.locationId}`, pero la
-  sesión solo tiene `location_id`, así que siempre se manda `undefined`.
 - `Wallet.CreatePin` / `Wallet.ModifyPin` siguen llamando `api/token/` con `id_empleado` y
   `users/cambiar_nip/`; no está verificado que existan en la nueva comunidad-api.
-- `signIn` en `App.tsx` lee `error.response.status`. Un error de red (sin `response`) lanza un
-  TypeError, y cualquier error que no sea 401 se ignora y deja el login cargando.
-- Cofre: el premio de monedas se muestra como XP (compara con `'points'`). El cliente calcula
-  el saldo nuevo y lo manda por PATCH.
-- Eventos: el último día (`end_date === hoy`) no se muestra ni el botón de inscripción ni
-  "El evento ya terminó".
-- Citas: el recordatorio usa la fecha en UTC (`toISOString`).
-  Al cancelar se llama `cancelAllScheduledNotificationsAsync`, que borra todos los recordatorios.
-  `Appointment.Create` truena si el campo del usuario no está en la lista de clínicas.
+- Cofre: el cliente calcula el saldo nuevo y lo manda por PATCH.
+- Citas: al cancelar se llama `cancelAllScheduledNotificationsAsync`, que borra todos los recordatorios.
+  `citas/registrar/` manda `fecha` como `Date` (JSON en UTC); de noche puede caer en el día siguiente.
 - `useBlockContent` siempre devuelve `false` (la llamada a `horas_bloqueo` está desactivada).
 - `getStoredAppTheme` devuelve `'light'` por defecto, así que nunca se usa el esquema del sistema.
 - La versión vive en tres lugares: `app.json` (`version`, `ios.buildNumber`, `android.versionCode`)
