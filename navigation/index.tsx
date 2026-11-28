@@ -12,6 +12,7 @@ import {
   NavigationContainer,
   DefaultTheme,
   DarkTheme,
+  DrawerActions,
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React, { useContext } from 'react';
@@ -327,7 +328,7 @@ function ProfileNavigator() {
                 hitSlop={HEADER_HIT_SLOP}
                 style={headerLeftSpacing}
                 onPress={() => {
-                  navigation.openDrawer();
+                  navigation.dispatch(DrawerActions.openDrawer());
                 }}
               >
                 <MaterialCommunityIcons
@@ -399,7 +400,7 @@ function TriviaNavigator() {
       />
       <TriviaStack.Screen
         name="TriviaScreenQuiz"
-        component={QuizScreen}
+        component={QuizScreen as React.ComponentType<any>}
         options={({ route }: any) => ({
           title: route.params.title ? route.params.title : 'Trivia',
           headerBackVisible: false,
@@ -408,7 +409,7 @@ function TriviaNavigator() {
       />
       <TriviaStack.Screen
         name="TriviaResult"
-        component={TriviaResultScreen}
+        component={TriviaResultScreen as React.ComponentType<any>}
         options={{ headerShown: false }}
       />
     </TriviaStack.Navigator>

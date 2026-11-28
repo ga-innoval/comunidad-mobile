@@ -12,7 +12,7 @@ import { theme } from '../constants/Theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import { primaryColor } from '../constants/Colors';
 
-const colorSet = [
+const colorSet: [string, string][] = [
   ['#67D85B', primaryColor],
   ['#5763CA', '#429ED2'],
   ['#C57CDE', '#EF93CA'],
