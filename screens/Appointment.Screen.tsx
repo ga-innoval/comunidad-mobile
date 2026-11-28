@@ -144,6 +144,8 @@ export const AppointmentScreen = ({ route, navigation }: any) => {
 
       <DateTimePickerModal
         isVisible={isopen}
+        // React 19.3 ya no aplica defaultProps a componentes memo: sin `date` la librería truena en Android.
+        date={date}
         mode="date"
         onConfirm={(date) => {
           setDate(date);

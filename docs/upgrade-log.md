@@ -208,3 +208,12 @@ Release al terminar: `1.5.0` / `versionCode 12`.
     `expo-build-properties` (`android.enableMinifyInReleaseBuilds: false`).
   - `npm start --tunnel` ahora usa `@expo/ws-tunnel` y requiere `expo login` (`--tunnel ngrok` para el viejo).
   - Android sin probar en emulador desde SDK 55.
+
+### SDK 58 — crash en Android al abrir Agendar cita (2026-11-28)
+- `Render Error: Cannot read property 'getTime' of undefined` en `DateTimePickerModal.android.js`.
+  `react-native-modal-datetime-picker` 13 declara `date` en `defaultProps` de un componente `memo`, y React 19.3
+  ya no aplica `defaultProps` a componentes de función/`memo`; `areEqual` hacía `prevProps.date.getTime()`.
+- Fix mínimo: `screens/Appointment.Screen.tsx` pasa `date={date}` (el estado de la pantalla, que ya inicia en
+  `new Date()`). Ahora el selector abre en la fecha elegida, no en la hora de carga del módulo.
+- Revisadas las demás libs con `defaultProps` (onboarding-swiper, animatable, picker iOS, Modal): son clases,
+  donde React 19 los sigue aplicando. El código del proyecto no usa `defaultProps`.
