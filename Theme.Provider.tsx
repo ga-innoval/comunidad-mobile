@@ -5,33 +5,44 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import useColorScheme from "./hooks/useColorScheme";
 
 type ThemeType = "dark" | "light";
+/** Lo que eligió el usuario. "system" sigue el modo claro/oscuro del teléfono. */
+export type ThemePreference = ThemeType | "system";
+
+export function resolveAppTheme(
+  preference: ThemePreference,
+  systemScheme: ThemeType
+): ThemeType {
+  return preference === "system" ? systemScheme : preference;
+}
 
 interface ThemeContext {
+  /** Tema efectivo (ya resuelto contra el del sistema). */
   appTheme: ThemeType;
-  setAppTheme: (appTheme: ThemeType) => void;
+  themePreference: ThemePreference;
+  setAppTheme: (preference: ThemePreference) => void;
   primaryColor: string;
   setPrimaryColor: (primaryColor: string) => void;
 }
 
 const ThemeContext = createContext<ThemeContext>({
   appTheme: "light",
+  themePreference: "system",
   setAppTheme: () => {},
   primaryColor: DefaultPrimary,
   setPrimaryColor: () => {},
 });
 
 const ThemeProvider = ({ children }: any) => {
-  const [appTheme, setAppTheme] = useState<ThemeType>("light");
+  const systemScheme = useColorScheme();
+  const [themePreference, setAppTheme] = useState<ThemePreference>("system");
   const [primaryColor, setPrimaryColor] = useState<string>(DefaultPrimary);
+  const appTheme = resolveAppTheme(
+    themePreference,
+    systemScheme === "dark" ? "dark" : "light"
+  );
 
   const fetchStoredAppTheme = async () => {
-    let storedAppTheme = await getStoredAppTheme();
-    if (!storedAppTheme) {
-      storedAppTheme = useColorScheme();
-    }
-    if (storedAppTheme === "light" || storedAppTheme === "dark") {
-      setAppTheme(storedAppTheme);
-    }
+    setAppTheme(await getStoredAppTheme());
   };
 
   const fetchStoredPrimaryColor = async () => {
@@ -49,7 +60,13 @@ const ThemeProvider = ({ children }: any) => {
 
   return (
     <ThemeContext.Provider
-      value={{ appTheme, setAppTheme, primaryColor, setPrimaryColor }}
+      value={{
+        appTheme,
+        themePreference,
+        setAppTheme,
+        primaryColor,
+        setPrimaryColor,
+      }}
     >
       {children}
     </ThemeContext.Provider>
@@ -66,14 +83,14 @@ export const storeAppTheme = async (appTheme: string) => {
   } catch (err) {}
 };
 
-export const getStoredAppTheme = async () => {
+export const getStoredAppTheme = async (): Promise<ThemePreference> => {
   try {
     const appTheme = await AsyncStorage.getItem(appThemeKey);
-    if (appTheme) {
+    if (appTheme === "light" || appTheme === "dark" || appTheme === "system") {
       return appTheme;
     }
-    return "light";
   } catch (err) {}
+  return "system";
 };
 
 const primaryColorKey = "primary-color-key";

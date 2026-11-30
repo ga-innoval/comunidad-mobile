@@ -77,7 +77,6 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 - ALS interpreta las fechas como hora local (Hermosillo), no UTC: mándalas con `toAlsDate`
   (`logic/appointments.ts`), nunca un `Date` crudo ni `toISOString()`.
 - `useBlockContent` siempre devuelve `false` (la llamada a `horas_bloqueo` está desactivada).
-- `getStoredAppTheme` devuelve `'light'` por defecto, así que nunca se usa el esquema del sistema.
 - La versión vive en tres lugares: `app.json` (`version`, `ios.buildNumber`, `android.versionCode`)
   y `app.info.ts`, que se muestra en la UI. Mantenlos alineados.
 - `eas.json` tiene el token de Globalmet en texto plano. Se cambiará cuando el proveedor emita
