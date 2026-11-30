@@ -17,3 +17,14 @@ export function getReminderSeconds(
     1;
   return hours * 60 * 60;
 }
+
+/**
+ * Fecha para la API de ALS, que interpreta la hora como local (Hermosillo), no como UTC.
+ * Devuelve la hora del teléfono con formato ISO y una `Z` que no significa UTC,
+ * p. ej. 20:00 local → '2024-04-16T20:00:00.000Z'. Es el mismo formato que ya mandaba
+ * la consulta de disponibilidad (`convertUTCDateToLocalDate(date)` serializado por axios),
+ * así que se conserva el día que el usuario eligió en el selector.
+ */
+export function toAlsDate(date: Date | string) {
+  return moment(date).format('YYYY-MM-DDTHH:mm:ss.SSS[Z]');
+}

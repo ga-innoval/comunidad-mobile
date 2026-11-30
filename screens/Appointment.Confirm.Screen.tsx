@@ -22,7 +22,7 @@ import { useAppContext } from '../App.Provider';
 import { errorColor } from '../constants/Colors';
 import { ThemeContext } from '../Theme.Provider';
 
-import { getReminderSeconds } from '../logic/appointments';
+import { getReminderSeconds, toAlsDate } from '../logic/appointments';
 import { loadNotifications } from '../utils/notifications';
 
 // null en Expo Go Android (ver utils/notifications.ts).
@@ -79,7 +79,7 @@ export const AppointmentConfirmScreen = ({ navigation, route }: any) => {
       alsApi
         .post('/citas/registrar/', {
           id_consultorio: office.id,
-          fecha: date,
+          fecha: toAlsDate(date),
           hora: time.valor,
           nomina: appContext.user.username,
           nombre: `${appContext.user.name} ${appContext.user.lastname}`,

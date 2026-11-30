@@ -16,6 +16,7 @@ import { UnavailableContent } from '../components/Unavailable.Content';
 import { alsApi } from '../constants/Backend';
 import { theme } from '../constants/Theme';
 import { useAppContext } from '../App.Provider';
+import { toAlsDate } from '../logic/appointments';
 
 const campos = [
   { id: 1, name: 'DON ENRIQUE' },
@@ -53,7 +54,7 @@ export const AppointmentCreateScreen = (props: AppointmentCreateProps) => {
 
     const data = {
       id_campo: campos[locationIndex].id,
-      fecha: new Date(),
+      fecha: toAlsDate(new Date()),
     };
     alsApi
       .post('/citas/consultar_disponibilidad', data)
