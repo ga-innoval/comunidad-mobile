@@ -2,8 +2,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   View as DefaultView,
-} from "react-native";
-import React, { useEffect, useContext } from "react";
+} from 'react-native';
+import React, { useEffect, useContext } from 'react';
 
 import {
   Container,
@@ -11,18 +11,18 @@ import {
   ScrollView,
   Text,
   View,
-} from "../components/Themed";
-import { HeaderText, TitleText } from "../components/StyledText";
+} from '../components/Themed';
+import { HeaderText, TitleText } from '../components/StyledText';
 
-import { theme } from "../constants/Theme";
+import { theme } from '../constants/Theme';
 import {
   storeAppTheme,
   storePrimaryColor,
   ThemeContext,
   ThemePreference,
-} from "../Theme.Provider";
+} from '../Theme.Provider';
 
-import Colors from "../constants/Colors";
+import Colors from '../constants/Colors';
 
 const light = Colors.light;
 const dark = Colors.dark;
@@ -37,25 +37,25 @@ interface themeOption {
 const themeOptions: Array<themeOption> = [
   {
     color: light.background,
-    name: "Sistema",
+    name: 'Sistema',
     textColor: light.text,
-    theme: "system",
+    theme: 'system',
   },
   {
     color: light.background,
-    name: "Claro",
+    name: 'Claro',
     textColor: light.text,
-    theme: "light",
+    theme: 'light',
   },
   {
     color: dark.background,
-    name: "Oscuro",
+    name: 'Oscuro',
     textColor: dark.text,
-    theme: "dark",
+    theme: 'dark',
   },
 ];
 
-const colors = ["#4EC941", "#E55888", "#E393F1", "#6EAAE1"];
+const colors = ['#4EC941', '#E55888', '#E393F1', '#6EAAE1'];
 
 export function PreferencesScreen() {
   const [selectedColor, setSelectedColor] = React.useState(colors[0]);
@@ -98,7 +98,7 @@ export function PreferencesScreen() {
               <Text
                 style={{
                   color: option.textColor,
-                  fontWeight: "bold",
+                  fontWeight: 'bold',
                 }}
               >
                 {option.name}
@@ -109,7 +109,7 @@ export function PreferencesScreen() {
       </View>
       <TitleText>Color principal</TitleText>
       <View
-        style={[styles.themesContainer, { justifyContent: "space-evenly" }]}
+        style={[styles.themesContainer, { justifyContent: 'space-evenly' }]}
       >
         {colors.map((color: string) => (
           <TouchableOpacity
@@ -137,16 +137,16 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   themeOption: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     width: 96,
-    height: 100,
+    height: 96,
   },
   themesContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
   },
   circle: {
     width: 50,
@@ -155,11 +155,11 @@ const styles = StyleSheet.create({
     marginVertical: theme.marginY,
   },
   center: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   checkIcon: {
-    position: "absolute",
+    position: 'absolute',
     top: 10,
     right: 5,
   },
