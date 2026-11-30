@@ -21,7 +21,7 @@ import { alsApi } from '../constants/Backend';
 import { PrimaryButton } from '../components/Primary.Button';
 import { Loader } from '../components/Loader';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { convertUTCDateToLocalDate } from '../utils/time';
+import { toAlsDate } from '../logic/appointments';
 import { UnavailableContent } from '../components/Unavailable.Content';
 
 type Time = {
@@ -45,11 +45,10 @@ export const AppointmentScreen = ({ route, navigation }: any) => {
   let mounted = true;
 
   const fetchAvailability = async () => {
-    const localDate = convertUTCDateToLocalDate(date);
     setIsLoading(true);
     const data = {
       id_consultorio: officeId,
-      fecha: localDate,
+      fecha: toAlsDate(date),
     };
     alsApi
       .post('/citas/disponibilidadConsultorio', data)
