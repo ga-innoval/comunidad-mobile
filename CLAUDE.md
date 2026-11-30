@@ -70,8 +70,6 @@ SQLite/repositorios, corregir los gotchas listados abajo. Durante el upgrade apl
 - La sesión guarda `user.accessToken` y `user.location_id` (no `user.token.access` ni `locationId`).
 - Tras un refresh solo se actualiza el interceptor; `user.accessToken` en AsyncStorage queda viejo,
   así que las pantallas que mandan `Authorization` explícito usan ese token y dependen del refresh.
-- `LogBox.ignoreAllLogs()` en `App.tsx` oculta todos los warnings, incluidos los de deprecación.
-  Durante el upgrade revisa la terminal de Metro, no la app.
 - `Wallet.CreatePin` / `Wallet.ModifyPin` siguen llamando `api/token/` con `id_empleado` y
   `users/cambiar_nip/`; no está verificado que existan en la nueva comunidad-api.
 - Cofre: el cliente calcula el saldo nuevo y lo manda por PATCH.
