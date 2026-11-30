@@ -35,7 +35,6 @@ import {
   storeIsPrivacyTermsSigned,
 } from './utils/storage';
 
-import { LogBox } from 'react-native';
 import {
   clearAuthInterceptors,
   setAccessTokenInterceptor,
@@ -52,8 +51,6 @@ import {
   mapTokenResponseToUser,
   nextMenuSurveyFlag,
 } from './logic/auth';
-LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
-LogBox.ignoreAllLogs(); //Ignore all log notifications
 
 if (Platform.OS === 'android') {
   UIManager.setLayoutAnimationEnabledExperimental &&

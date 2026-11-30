@@ -1,4 +1,4 @@
-import { ActivityIndicator, Image, LogBox, StyleSheet } from 'react-native';
+import { ActivityIndicator, Image, StyleSheet } from 'react-native';
 import { Text, View } from '../components/Themed';
 import { theme } from '../constants/Theme';
 import { HeaderText } from '../components/StyledText';
