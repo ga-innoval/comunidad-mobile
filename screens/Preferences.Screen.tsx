@@ -19,6 +19,7 @@ import {
   storeAppTheme,
   storePrimaryColor,
   ThemeContext,
+  ThemePreference,
 } from "../Theme.Provider";
 
 import Colors from "../constants/Colors";
@@ -30,10 +31,16 @@ interface themeOption {
   name: string;
   color: string;
   textColor: string;
-  theme: "light" | "dark";
+  theme: ThemePreference;
 }
 
 const themeOptions: Array<themeOption> = [
+  {
+    color: light.background,
+    name: "Sistema",
+    textColor: light.text,
+    theme: "system",
+  },
   {
     color: light.background,
     name: "Claro",
@@ -53,11 +60,13 @@ const colors = ["#4EC941", "#E55888", "#E393F1", "#6EAAE1"];
 export function PreferencesScreen() {
   const [selectedColor, setSelectedColor] = React.useState(colors[0]);
   const [selectedTheme, setSelectedTheme] = React.useState(0);
-  const { appTheme, setAppTheme, primaryColor, setPrimaryColor } =
+  const { themePreference, setAppTheme, primaryColor, setPrimaryColor } =
     useContext(ThemeContext);
 
   useEffect(() => {
-    setSelectedTheme(themeOptions.findIndex((t) => t.theme === appTheme));
+    setSelectedTheme(
+      themeOptions.findIndex((t) => t.theme === themePreference)
+    );
     setSelectedColor(primaryColor);
     return () => {};
   }, []);
@@ -131,11 +140,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    width: 150,
+    width: 96,
     height: 100,
   },
   themesContainer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "center",
   },
   circle: {
